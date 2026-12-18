@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoppeBibLaTeX — Estilos BibLaTeX para o CoppeTeX (COPPE/UFRJ)</title>
+  <meta name="description" content="Arquivos de estilo BibLaTeX (coppe-numeric, brazilian-coppe) compatíveis com a classe CoppeTeX para teses e dissertações da COPPE/UFRJ.">
+  <meta name="author" content="Geraldo Xexéo">
+  <meta name="theme-color" content="#8A2432">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./"><img src="assets/logo.svg" alt="CoppeBibLaTeX"></a>
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a><a href="#uso">Como Usar</a><a href="#coppetex">CoppeTeX</a>
+        <a class="nav-gh" href="https://github.com/COPPE-UFRJ/CoppeBibLaTeX">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-logo" src="assets/logo.svg" alt="CoppeBibLaTeX">
+        <h1>Referências modernas em <em>BibLaTeX</em> para o CoppeTeX.</h1>
+        <p class="lead">Estilos de citação e bibliografia (<code>coppe-numeric</code> e localização <code>brazilian-coppe.lbx</code>) desenvolvidos para acompanhar a classe CoppeTeX com Biber e UTF-8 nativo.</p>
+        <div class="badges"><span class="badge">BibLaTeX + Biber</span><span class="badge">COPPE/UFRJ</span><span class="badge">Parceiro do CoppeTeX</span><span class="badge">Código Aberto</span></div>
+        <div class="cta-row"><a class="btn btn-primary" href="#uso">Como Usar</a><a class="btn btn-secondary" href="https://coppe-ufrj.github.io/CoppeTeX/">Ir para o CoppeTeX ↗</a></div>
+      </div>
+    </section>
+    
+<section id="sobre">
+  <div class="wrap">
+    <h2>Por que usar BibLaTeX com o CoppeTeX?</h2>
+    <div class="grid-3">
+      <article class="card"><h3>UTF-8 e Biber</h3><p>Suporte nativo a acentuação em português, ordenação correta e campos modernos como <code>doi</code>, <code>url</code> e <code>urldate</code>.</p></article>
+      <article class="card"><h3>Localização COPPE</h3><p>Inclui <code>brazilian-coppe.lbx</code> e estilo numérico <code>coppe-numeric.bbx</code> alinhados às normas da COPPE/UFRJ.</p></article>
+      <article class="card"><h3>Integração Direta</h3><p>Funciona lado a lado com os modelos de tese e dissertação distribuídos em <a href="https://coppe-ufrj.github.io/CoppeTeX/">CoppeTeX</a>.</p></article>
+    </div>
+  </div>
+</section>
+<section class="alt" id="uso">
+  <div class="wrap">
+    <h2>Exemplo Mínimo</h2>
+<pre>\usepackage[backend=biber,style=coppe-numeric]{biblatex}
+\addbibresource{referencias.bib}
+...
+\printbibliography</pre>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="CoppeBibLaTeX">
+        <p>© 2026 <a href="https://xexeo.net">Geraldo Xexéo</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/COPPE-UFRJ/CoppeBibLaTeX">GitHub ↗</a>
+        <a href="https://xexeo.github.io/">Hub Geraldo Xexéo ↗</a>
+        <a href="https://xexeo.net">xexeo.net ↗</a>
+      </div>
+    </div>
+  </footer>
+  
+</body>
+</html>
