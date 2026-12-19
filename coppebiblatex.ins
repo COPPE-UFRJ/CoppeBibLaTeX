@@ -1,0 +1,38 @@
+% CoppeBibLaTeX 2.0.0. Run: luatex coppebiblatex.ins
+\ifx\directlua\undefined
+  \errmessage{Run luatex coppebiblatex.ins to preserve UTF-8 in the bibliography databases}
+  \expandafter\end
+\fi
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\preamble
+
+CoppeBibLaTeX. Bibliography modules from CoppeTeX, src/ufrj.dtx.
+Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
+Geraldo Xexeo and Eduardo Mangeli.
+Distributed under the GNU General Public License, version 3 (see LICENSE).
+Generated file. Edit coppebiblatex.dtx and regenerate with DocStrip.
+
+\endpreamble
+\generate{%
+  \file{ufrj.dbx}{\from{coppebiblatex.dtx}{dbx}}%
+  \file{ufrj.bbx}{\from{coppebiblatex.dtx}{bbx}}%
+  \file{ufrj.cbx}{\from{coppebiblatex.dtx}{cbx}}%
+  \file{ufrj-numeric.bbx}{\from{coppebiblatex.dtx}{numbbx}}%
+  \file{ufrj-numeric.cbx}{\from{coppebiblatex.dtx}{numcbx}}%
+  \file{brazilian-ufrj.lbx}{\from{coppebiblatex.dtx}{lbxbr}}%
+  \file{english-ufrj.lbx}{\from{coppebiblatex.dtx}{lbxen}}%
+  \file{spanish-ufrj.lbx}{\from{coppebiblatex.dtx}{lbxes}}%
+  \file{french-ufrj.lbx}{\from{coppebiblatex.dtx}{lbxfr}}%
+  \file{italian-ufrj.lbx}{\from{coppebiblatex.dtx}{lbxit}}%
+  \file{exemplo-autor-data.tex}{\from{coppebiblatex.dtx}{demoauthor}}%
+  \file{example-numeric.tex}{\from{coppebiblatex.dtx}{demonumeric}}%
+}
+\nopreamble\nopostamble
+\generate{%
+  \file{exemplo.bib}{\from{coppebiblatex.dtx}{examplebib,tiposbib}}%
+  \file{ufrj.bib}{\from{coppebiblatex.dtx}{ufrjbib}}%
+  \file{referencias.bib}{\from{coppebiblatex.dtx}{modelobib}}%
+}
+\endbatchfile

@@ -1,0 +1,45 @@
+%%
+%% This is file `ufrj.dbx',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% coppebiblatex.dtx  (with options: `dbx')
+%% 
+%% CoppeBibLaTeX. Bibliography modules from CoppeTeX, src/ufrj.dtx.
+%% Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
+%% Geraldo Xexeo and Eduardo Mangeli.
+%% Distributed under the GNU General Public License, version 3 (see LICENSE).
+%% Generated file. Edit coppebiblatex.dtx and regenerate with DocStrip.
+%% 
+
+\ProvidesFile{ufrj.dbx}[2026/12/16 v5.1 CoppeTeX ABNT datamodel]
+\DeclareDatamodelEntrytypes{game,videogame,boardgame,tvshow,map}
+\DeclareDatamodelFields[type=field,datatype=literal]{course}      % "(... em <course>)"
+\DeclareDatamodelFields[type=field,datatype=literal]{ufrjdegree} % degree word
+\DeclareDatamodelFields[type=field,datatype=literal]{platform}    % videogame platform
+\DeclareDatamodelFields[type=field,datatype=literal]{scale}       % map scale (escala)
+\DeclareDatamodelFields[type=list,datatype=literal]{artist}       % game/illustration art
+\DeclareDatamodelFields[type=list,datatype=name]{director}     % movie/tvshow/video
+\DeclareDatamodelFields[type=list,datatype=name]{producer}
+\DeclareDatamodelFields[type=field,datatype=literal]{caderno}     % newspaper section
+\DeclareDatamodelFields[type=field,datatype=literal]{relator}     % jurisprudence rapporteur
+\DeclareDatamodelFields[type=field,datatype=literal]{relatora}
+\DeclareDatamodelFields[type=field,datatype=literal]{ufrjyear}
+\DeclareDatamodelFields[type=field,datatype=literal]{filingdate}  % patente: deposito
+\DeclareDatamodelFields[type=field,datatype=literal]{grantdate}   % patente: concessao
+\DeclareDatamodelFields[type=list,datatype=name]{attorney}      % patente: procurador
+\DeclareDatamodelEntryfields{course,ufrjdegree}
+\DeclareDatamodelEntryfields[game,videogame,boardgame,software,movie,tvshow,video]%
+  {artist,platform,director,producer,version}
+\DeclareDatamodelEntryfields[map]{scale}
+\DeclareDatamodelEntryfields[article]{caderno}
+\DeclareDatamodelEntryfields[jurisdiction]{relator,relatora}
+\DeclareDatamodelEntryfields[patent]{filingdate,grantdate,attorney}
+
+
+
+
+\endinput
+%%
+%% End of file `ufrj.dbx'.

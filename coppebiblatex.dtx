@@ -1,0 +1,2917 @@
+% \iffalse meta-comment
+% CoppeBibLaTeX 2.0.0.
+% Bibliography modules imported from CoppeTeX, src/ufrj.dtx.
+% Upstream revision: 3bb55148ec6816f34573d3bc29a65ac241fe4027.
+% Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
+% Geraldo Xexéo and Eduardo Mangeli.
+% Distributed under the GNU General Public License, version 3.
+% \fi
+% \iffalse
+%<*driver>
+\documentclass[a4paper,11pt]{ltxdoc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[brazilian,english]{babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{coppebibcode}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,numbers=left,xleftmargin=2em}
+\DefineVerbatimEnvironment{coppebibexample}{Verbatim}
+  {fontsize=\small,breaklines,breakanywhere,gobble=2}
+\setlength{\emergencystretch}{2em}
+\DisableCrossrefs
+\begin{document}
+  \DocInput{coppebiblatex.dtx}
+\end{document}
+%</driver>
+% \fi
+% \title{CoppeBibLaTeX\\\large Estilos de bibliografia da UFRJ / UFRJ bibliography styles}
+% \author{Vicente Helano F. Batista, George O. Ainsworth Jr.,\\Geraldo Xexéo e Eduardo Mangeli}
+% \date{2.0.0}
+% \maketitle
+% \tableofcontents
+%
+% \section{Guia em português}
+% \selectlanguage{brazilian}
+% O CoppeBibLaTeX distribui os estilos autor-data e numérico da bibliografia
+% do CoppeTeX para uso com BibLaTeX e Biber. Em um trabalho com a classe
+% \texttt{ufrj}, a classe já carrega o estilo. Declare sua base com
+% \cs{addbibresource} e use a opção \texttt{numbers} da classe para o sistema numérico.
+%
+% \subsection{Instalação e compilação}
+% Baixe os arquivos \texttt{.bbx}, \texttt{.cbx}, \texttt{.dbx} e \texttt{.lbx}
+% da raiz do repositório e coloque-os ao lado do documento principal.
+% Para gerar esses arquivos a partir da fonte, execute
+% \Verb[breaklines,breakanywhere]!luatex coppebiblatex.ins!.
+% Compile o documento com LaTeX, execute Biber sobre o nome do documento sem
+% \texttt{.tex}, e rode LaTeX mais duas vezes. Num projeto Overleaf, envie também
+% o arquivo \texttt{.bib} e mantenha \texttt{backend=biber}.
+%
+% \subsection{Estilos e citações}
+% Use \texttt{style=ufrj} para autor-data ou \texttt{style=ufrj-numeric}
+% para números na ordem da primeira citação. Em ambos, declare
+% \texttt{datamodel=ufrj}. Use \cs{textcite} para uma citação integrada ao texto,
+% \cs{parencite} para parênteses e \cs{printbibliography} para a lista de referências.
+% Passe um localizador em \Verb!\parencite[30]{book-example}!.
+% Com \texttt{natbib=true}, \cs{citet} e \cs{citep} também ficam disponíveis.
+%
+% \subsection{Exemplo completo}
+% Salve o exemplo como \texttt{trabalho.tex} e mantenha a base
+% \texttt{exemplo.bib} na mesma pasta.
+% \begin{coppebibexample}
+% \documentclass{article}
+% \usepackage[brazilian]{babel}
+% \usepackage[backend=biber,style=ufrj,datamodel=ufrj]{biblatex}
+% \addbibresource{exemplo.bib}
+% \begin{document}
+% \textcite{book-example}. \parencite[147]{article-example}.
+% \printbibliography
+% \end{document}
+% \end{coppebibexample}
+% Na pasta do projeto, execute os comandos abaixo.
+% \begin{coppebibexample}
+% pdflatex trabalho.tex
+% biber trabalho
+% pdflatex trabalho.tex
+% pdflatex trabalho.tex
+% \end{coppebibexample}
+%
+% \subsection{Idiomas e migração}
+% Carregue Babel antes de BibLaTeX. Português do Brasil e inglês são mapeados
+% pelo próprio estilo. Em documento avulso, associe espanhol, francês ou italiano
+% ao arquivo correspondente com \cs{DeclareLanguageMapping} depois de carregar
+% BibLaTeX. Use a linha correspondente ao idioma do documento.
+%
+% \begin{coppebibexample}
+% \DeclareLanguageMapping{spanish}{spanish-ufrj}
+% \DeclareLanguageMapping{french}{french-ufrj}
+% \DeclareLanguageMapping{italian}{italian-ufrj}
+% \end{coppebibexample}
+% Ao migrar da versão antiga, troque \texttt{coppe} por \texttt{ufrj}
+% ou \texttt{coppe-numeric} por \texttt{ufrj-numeric}, atualize os arquivos
+% de estilo e recompile desde a primeira passada. Prefira os nomes de
+% campos do BibLaTeX, como \texttt{author}, \texttt{title} e \texttt{location}.
+%
+% \section{English guide}
+% \selectlanguage{english}
+% CoppeBibLaTeX distributes the author--date and numeric bibliography
+% styles from CoppeTeX for use with BibLaTeX and Biber. The \texttt{ufrj}
+% document class already loads the styles. Add your bibliography with
+% \cs{addbibresource} and select the class option \texttt{numbers} for numeric citations.
+%
+% \subsection{Installation and build}
+% Place the repository's \texttt{.bbx}, \texttt{.cbx}, \texttt{.dbx} and
+% \texttt{.lbx} files beside your main document. Run
+% \Verb[breaklines,breakanywhere]!luatex coppebiblatex.ins! to generate them from source.
+% Run LaTeX, then Biber on the document basename, and then LaTeX twice.
+% In Overleaf, upload the \texttt{.bib} file too and keep \texttt{backend=biber}.
+%
+% \subsection{Styles and citations}
+% Use \texttt{style=ufrj} for author--date or \texttt{style=ufrj-numeric}
+% for numbering by first citation. Set \texttt{datamodel=ufrj} in both modes.
+% Use \cs{textcite} for a citation in running text, \cs{parencite} for a
+% parenthetical citation, and \cs{printbibliography} for the reference list.
+% For a page locator, use \Verb!\parencite[30]{book-example}!.
+% The \texttt{natbib=true} option enables \cs{citet} and \cs{citep}.
+%
+% \subsection{Complete example}
+% Save this example as \texttt{paper.tex} with \texttt{exemplo.bib}
+% in the same folder.
+% \begin{coppebibexample}
+% \documentclass{article}
+% \usepackage[english]{babel}
+% \usepackage[backend=biber,style=ufrj-numeric,datamodel=ufrj]{biblatex}
+% \addbibresource{exemplo.bib}
+% \begin{document}
+% \textcite{book-example}. \parencite[147]{article-example}.
+% \printbibliography
+% \end{document}
+% \end{coppebibexample}
+% Run these commands from the project folder.
+% \begin{coppebibexample}
+% pdflatex paper.tex
+% biber paper
+% pdflatex paper.tex
+% pdflatex paper.tex
+% \end{coppebibexample}
+%
+% \subsection{Languages and migration}
+% Load Babel before BibLaTeX. The style maps Brazilian Portuguese and English
+% automatically. In a standalone document, register the matching Spanish,
+% French or Italian file with \cs{DeclareLanguageMapping} after loading BibLaTeX.
+% Use the line that matches your document language.
+%
+% \begin{coppebibexample}
+% \DeclareLanguageMapping{spanish}{spanish-ufrj}
+% \DeclareLanguageMapping{french}{french-ufrj}
+% \DeclareLanguageMapping{italian}{italian-ufrj}
+% \end{coppebibexample}
+% Replace \texttt{coppe} with \texttt{ufrj}, or \texttt{coppe-numeric} with
+% \texttt{ufrj-numeric}, when upgrading from an older installation. Update the
+% style files and rebuild from the first LaTeX pass. Prefer the standard
+% BibLaTeX field names, such as \texttt{author}, \texttt{title} and \texttt{location}.
+%
+% \section{Imported implementation / Implementação importada}
+
+% \subsection{\texttt{ufrj.dbx}}
+%    \begin{coppebibcode}
+%<*dbx>
+\ProvidesFile{ufrj.dbx}[2026/12/16 v5.1 CoppeTeX ABNT datamodel]
+% Custom entry types beyond biblatex's standard datamodel (games, TV, maps).
+% map = cartographic document (NBR 6023 4.2.12); biblatex has no native @map.
+% The remaining ABNT "exotic" types (legislation, jurisdiction, legal, patent,
+% standard, music, audio, image, artwork, video, dataset, letter, periodical,
+% performance) are already in biblatex's standard datamodel.
+\DeclareDatamodelEntrytypes{game,videogame,boardgame,tvshow,map}
+% Custom fields.
+\DeclareDatamodelFields[type=field,datatype=literal]{course}      % "(... em <course>)"
+\DeclareDatamodelFields[type=field,datatype=literal]{ufrjdegree} % degree word
+\DeclareDatamodelFields[type=field,datatype=literal]{platform}    % videogame platform
+\DeclareDatamodelFields[type=field,datatype=literal]{scale}       % map scale (escala)
+\DeclareDatamodelFields[type=list,datatype=literal]{artist}       % game/illustration art
+% Diretor e produtor sao NOMES (#143): o biber os separa em prenome e sobrenome,
+% e a lista os escreve em ordem direta, como os exemplos da 4.2.9 -- "Direcao:
+% Walter Sales Junior". Como lista literal, saiam como foram digitados, e quem
+% digitava "Sales Junior, Walter" via a referencia com o nome invertido.
+\DeclareDatamodelFields[type=list,datatype=name]{director}     % movie/tvshow/video
+\DeclareDatamodelFields[type=list,datatype=name]{producer}
+\DeclareDatamodelFields[type=field,datatype=literal]{caderno}     % newspaper section
+\DeclareDatamodelFields[type=field,datatype=literal]{relator}     % jurisprudence rapporteur
+% A forma feminina, que a 4.2.6.2 usa no segundo exemplo ("Relatora: Min. Ellen
+% Gracie"): e o mesmo elemento, e o que muda e o rotulo (#169).
+\DeclareDatamodelFields[type=field,datatype=literal]{relatora}
+% A data incerta da 4.3.5, como o Manual a mostra: "[19--?]", "[ca. 1977]",
+% "[1071 ou 1072]". Quem escreve e o autor, no campo year; o sourcemap traz o
+% literal para ca e deixa no year o ano numerico que ele contem (#168).
+\DeclareDatamodelFields[type=field,datatype=literal]{ufrjyear}
+\DeclareDatamodelFields[type=field,datatype=literal]{filingdate}  % patente: deposito
+\DeclareDatamodelFields[type=field,datatype=literal]{grantdate}   % patente: concessao
+% O procurador da 4.2.5 -- "Procurador: Maria Cristina Valim Lourenco Gomes." --
+% e nome de pessoa, e sai em ordem direta, como o diretor e o produtor (#167).
+\DeclareDatamodelFields[type=list,datatype=name]{attorney}      % patente: procurador
+\DeclareDatamodelEntryfields{course,ufrjdegree}
+\DeclareDatamodelEntryfields[game,videogame,boardgame,software,movie,tvshow,video]%
+  {artist,platform,director,producer,version}
+\DeclareDatamodelEntryfields[map]{scale}
+\DeclareDatamodelEntryfields[article]{caderno}
+\DeclareDatamodelEntryfields[jurisdiction]{relator,relatora}
+\DeclareDatamodelEntryfields[patent]{filingdate,grantdate,attorney}
+%</dbx>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{ufrj.bbx}}
+%    \begin{coppebibcode}
+%<*bbx>
+\ProvidesFile{ufrj.bbx}[2026/12/16 v5.1 CoppeTeX ABNT bibliography style]
+% The reference list is single-spaced (ABNT 2.4) via \singlespacing in
+% \AtBeginBibliography. ufrj.cls already loads setspace, but the style must work
+% standalone too (e.g. \usepackage[bibstyle=ufrj]{biblatex} in a plain article),
+% so load setspace here as well (idempotent).
+\RequirePackage{setspace}
+% ABNT reference list keeps the date at the end (imprenta), same for author-date
+% and numeric modes, so we derive from the standard style, not authoryear.
+\RequireBibliographyStyle{standard}
+% Fora da classe ufrj -- o estilo avulso da dist-biblatex, num article -- o
+% \ufrjstring nao existe. O estilo usa um texto so dele, o "em" de "Tese
+% (Doutorado em ...)", e por isso traz aqui a sua propria reserva: se a classe
+% estiver carregada, o \providecommand nao faz nada e vale o texto dela; se nao,
+% "in:" sai pelo idioma corrente do babel -- in, en, em -- e qualquer outra
+% chave sai como esta.
+\providecommand*{\ufrjstring}[1]{%
+  \ifcsdef{ufrj@str@\languagename @#1}
+    {\csuse{ufrj@str@\languagename @#1}}
+    {\ifstrequal{#1}{in:}{\ufrj@bbx@em}{#1}}}
+\providecommand*{\ufrj@bbx@em}{%
+  \ifboolexpr{test {\ifdefstring{\languagename}{spanish}}}
+    {en}
+    {\ifboolexpr{test {\ifdefstring{\languagename}{english}}
+                 or test {\ifdefstring{\languagename}{american}}
+                 or test {\ifdefstring{\languagename}{british}}
+                 or test {\ifdefstring{\languagename}{USenglish}}
+                 or test {\ifdefstring{\languagename}{UKenglish}}}
+       {in}{em}}}
+
+% Note: standard style never dashes repeated authors, which already matches the
+% post-2020 ABNT rule (repeat the entry in full), so no 'dashed' option is needed.
+\ExecuteBibliographyOptions{%
+  maxbibnames=99,      % ABNT 4.3.1.3: list all authors by default
+  giveninits=false,
+  uniquename=false,
+  uniquelist=false,
+  labeldateparts=true, % needed for author-date extradate (1999a/1999b)
+  sorting=nyt,
+}
+
+% Language strings (Disponível em / Acesso em / In, etc.)
+\DeclareLanguageMapping{brazilian}{brazilian-ufrj}
+\DeclareLanguageMapping{english}{english-ufrj}
+
+% --- Names: all reversed "FAMILY, Given", separated by ";" in the list ---
+\DeclareNameAlias{author}{family-given}
+\DeclareNameAlias{editor}{family-given}
+\DeclareNameAlias{translator}{family-given}
+% O tradutor em ORDEM DIRETA e sem caixa alta (#135): a 4.3.2.10 transcreve as
+% outras responsabilidades como estao na folha de rosto, depois do titulo --
+% "Traducao Ruth Rocha", "Traducao de Aurelio Buarque de Holanda". O biblatex o
+% imprime pelo formato bytranslator, que herdava o do autor, e o sobrenome saia
+% invertido e em versal: "Trad. por ALMEIDA, Julia". O formato abaixo escreve
+% as partes do nome sem passar pelo \mkbibnamefamily, que e quem poe a caixa
+% alta na lista.
+\DeclareNameFormat{ufrj:direta}{%
+  \nameparts{#1}%
+  \usebibmacro{name:delim}{\namepartgiven\namepartfamily}%
+  \usebibmacro{name:hook}{\namepartgiven\namepartfamily}%
+  \ifdefvoid{\namepartgiven}{}{\namepartgiven\space}%
+  \ifdefvoid{\namepartprefix}{}{\namepartprefix\space}%
+  \namepartfamily
+  \ifdefvoid{\namepartsuffix}{}{\space\namepartsuffix}%
+  \usebibmacro{name:andothers}}
+\DeclareNameAlias{bytranslator}{ufrj:direta}
+\DeclareNameAlias{default}{family-given}
+\DeclareDelimFormat[bib,biblist]{multinamedelim}{\addsemicolon\space}
+\DeclareDelimFormat[bib,biblist]{finalnamedelim}{\addsemicolon\space}
+
+% ABNT (NBR 6023 8.1.1.4): a collection entered under the name of its
+% organizer prints the kind of responsibility in parentheses after the
+% name, abbreviated, lowercase and in the singular even for several
+% organizers -- e.g. "SOUSA, A. M. de; OLIVEIRA, L. da C. (org.)". The
+% standard style prints ", Org." (comma, no parentheses) when the editor
+% takes the author slot, so override editor+others to wrap the role string
+% in "(...)". The host position ("In: NAME (org.)") already parenthesises
+% the role via ufrj:bookeditor below. The role word itself is the
+% lowercase, singular "org." (and "ed.", "cur.", ...) set in the language
+% packs (brazilian-ufrj.lbx et al.).
+\renewbibmacro*{editor+others}{%
+  \ifboolexpr{ test \ifuseeditor and not test {\ifnameundef{editor}} }
+    {\printnames{editor}%
+     \setunit*{\addspace}%
+     \printtext{\mkbibparens{\usebibmacro{editor+othersstrg}}}%
+     \clearname{editor}}
+    {}}
+% Same parenthesised role for drivers that take the editor through the plain
+% editor macro instead of editor+others (e.g. @manual).
+\renewbibmacro*{editor}{%
+  \ifboolexpr{ test \ifuseeditor and not test {\ifnameundef{editor}} }
+    {\printnames{editor}%
+     \setunit*{\addspace}%
+     \printtext{\mkbibparens{\usebibmacro{editorstrg}}}%
+     \clearname{editor}}
+    {}}
+
+% --- Caixa alta do nome na LISTA (4.3.1 e 4.3.2.13, #144) ----------------------
+% Os nomes saem em caixa alta so na lista; nas chamadas ficam como se escrevem.
+% A 4.3.1 poe em caixa alta o sobrenome do autor pessoal, e a 4.3.2.13 a
+% ENTRADA do autor-entidade, com os exemplos "ASSOCIACAO BRASILEIRA DE NORMAS
+% TECNICAS.", "RIO DE JANEIRO (Estado). Secretaria do Meio Ambiente." e
+% "BIBLIOTECA NACIONAL (Brasil)"; a 4.1.1.2 junta "BRASIL. Ministerio da
+% Administracao Federal e da Reforma do Estado.". A entrada e o nome ate o
+% primeiro ". " -- a jurisdicao ou a entidade superior --; o orgao subordinado
+% que vem depois fica como se escreve, e o qualificador entre parenteses no fim
+% da entrada tambem.
+%
+% A caixa alta e trabalho do estilo, e nao de quem escreve o .bib: o autor
+% digita o nome como ele se escreve -- {{Brasil. Ministerio da Educacao}} --, e
+% a classe compoe "BRASIL. Ministerio da Educacao." na lista e "(Brasil, 1995)"
+% na chamada (o ufrj.cbx usa a mesma divisao). Ate 18/09/2026 era o contrario:
+% o autor digitava a entrada em caixa alta, a classe deixava na lista todo nome
+% com ponto como viera, e a chamada tinha de desfazer a caixa alta -- e errava
+% em sigla.
+%
+% Pessoa -- o nome que tem prenome -- leva o sobrenome inteiro em caixa alta,
+% como sempre. Nome sem prenome e entidade, ou pessoa de nome unico, que nao
+% tem ". " e sai inteira em caixa alta do mesmo jeito.
+%
+% O biber entrega o nome literal entre chaves -- family={{Brasil. ...}} no
+% .bbl --, e as chaves escondem o ". " de qualquer divisao do nome. A divisao
+% do expl3 tira uma camada de chaves de cada item: o nome que sai inteiro da
+% primeira divisao e dividido de novo, ja sem elas. O argumento chega como
+% \namepartfamily, uma macro; a variante o a expande uma vez.
+\ExplSyntaxOn
+\seq_new:N \l__ufrj_nome_seq
+\seq_new:N \l__ufrj_entrada_seq
+\tl_new:N \l__ufrj_nome_tl
+\tl_new:N \l__ufrj_entrada_tl
+\cs_new_protected:Npn \__ufrj_nome_segmentos:n #1
+  {
+    \seq_set_split:Nnn \l__ufrj_nome_seq { .~ } {#1}
+    \int_compare:nNnT { \seq_count:N \l__ufrj_nome_seq } = { 1 }
+      {
+        \tl_set:Nx \l__ufrj_nome_tl { \seq_item:Nn \l__ufrj_nome_seq { 1 } }
+        \seq_set_split:NnV \l__ufrj_nome_seq { .~ } \l__ufrj_nome_tl
+      }
+  }
+\cs_generate_variant:Nn \__ufrj_nome_segmentos:n { o }
+\cs_new_protected:Npn \ufrj_nome_lista:n #1
+  {
+    \bool_lazy_or:nnTF
+      { ! \cs_if_exist_p:N \namepartgiven }
+      { \tl_if_blank_p:V \namepartgiven }
+      {
+        \__ufrj_nome_segmentos:o {#1}
+        \seq_pop_left:NN \l__ufrj_nome_seq \l__ufrj_entrada_tl
+        \seq_set_split:NnV \l__ufrj_entrada_seq { ~( } \l__ufrj_entrada_tl
+        \seq_pop_left:NN \l__ufrj_entrada_seq \l__ufrj_entrada_tl
+        \MakeUppercase { \l__ufrj_entrada_tl }
+        \seq_if_empty:NF \l__ufrj_entrada_seq
+          { ~( \seq_use:Nn \l__ufrj_entrada_seq { ~( } }
+        \seq_if_empty:NF \l__ufrj_nome_seq
+          { .~ \seq_use:Nn \l__ufrj_nome_seq { .~ } }
+      }
+      { \MakeUppercase {#1} }
+  }
+\cs_set_eq:NN \ufrj@ucfamily \ufrj_nome_lista:n
+\ExplSyntaxOff
+% O separador de um intervalo de datas depende do que o intervalo junta
+% (#142). A 4.3 separa os MESES do mesmo ano por barra -- "jan./jun. 1981" --;
+% a 4.3.5.5.1 separa os ANOS de uma publicacao encerrada por hifen --
+% "1969-1973" --, e a publicacao ainda corrente leva "o ano de inicio de
+% publicacao seguida de hifen, um espaco e ponto": "1935- .". O biblatex usa
+% um separador so, e a classe punha barra em todos: o periodico corrente saia
+% "1935/.".
+%
+% Os tres casos se distinguem pelos campos: o intervalo aberto tem endyear
+% DEFINIDO e VAZIO; o de meses tem o mesmo ano nas duas pontas; o resto e de
+% anos.
+\newcommand*\ufrj@abntdaterangesep{%
+  \iffieldequalstr{endyear}{}
+    {\mbox{-}\space}%
+    {\iffieldsequal{year}{endyear}{/}{\mbox{-}}}}
+\renewcommand*{\bibdaterangesep}{\ufrj@abntdaterangesep}
+% Intervalo de paginas com HIFEN (#145): o Manual escreve assim na referencia
+% ("p. 7-16", "Ex.: p. 7-8.") e na chamada ("HANSEN, 1992, p. 347-361"), e o
+% biblatex usa meia-risca. O \mbox segura o intervalo numa linha so.
+%
+% Nao basta redefinir aqui: o .lbx de cada idioma do biblatex (brazilian.lbx,
+% english.lbx...) poe a meia-risca nos EXTRAS do idioma, que rodam a cada troca
+% de idioma -- no comeco da lista e em cada chamada -- e apagariam a definicao.
+% O \DefineBibliographyExtras acrescenta aos extras, e o acrescimo roda depois
+% do que o idioma define.
+\newcommand*\ufrj@abntrangedash{%
+  \protected\def\bibrangedash{\mbox{-}}%
+  \renewcommand*{\bibdaterangesep}{\ufrj@abntdaterangesep}}
+\ufrj@abntrangedash
+\DefineBibliographyExtras{brazilian}{\ufrj@abntrangedash}
+\DefineBibliographyExtras{english}{\ufrj@abntrangedash}
+\DefineBibliographyExtras{spanish}{\ufrj@abntrangedash}
+\DefineBibliographyExtras{french}{\ufrj@abntrangedash}
+\DefineBibliographyExtras{italian}{\ufrj@abntrangedash}
+% O mes no idioma da PUBLICACAO (#146). A 4.3.5.5.1: os meses "devem ser
+% abreviados no idioma original da publicacao, de acordo com o Anexo A da NBR
+% 6023 da ABNT. Nao se abrevia meses com quatro letras ou menos" -- e o exemplo
+% da 4.3.2.2 traz "Sept. 2021" num artigo em ingles. O \mkbibmonth do biblatex
+% usa o idioma do DOCUMENTO, e o artigo saia "set. 2021".
+%
+% O idioma da publicacao e o campo langid da entrada. So o mes muda: ligar o
+% autolang do biblatex trocaria tambem "Disponivel em" e "Acesso em", que sao do
+% trabalho, e nao da obra citada. As tabelas sao as do Anexo A da NBR
+% 6023:2025, a edicao que o Manual adota, conferidas letra por letra em
+% 18/09/2026: as dos cinco idiomas da classe e a do alemao, que o Anexo A
+% tambem traz, porque a obra citada pode estar em alemao mesmo que o trabalho
+% nao possa. Sem langid, ou num idioma fora delas, vale o mes do idioma do
+% documento, como antes.
+\def\ufrj@mes@brazilian#1{\ifcase#1\or jan\adddot\or fev\adddot\or mar\adddot
+  \or abr\adddot\or maio\or jun\adddot\or jul\adddot\or ago\adddot\or set\adddot
+  \or out\adddot\or nov\adddot\or dez\adddot\fi}
+\def\ufrj@mes@english#1{\ifcase#1\or Jan\adddot\or Feb\adddot\or Mar\adddot
+  \or Apr\adddot\or May\or June\or July\or Aug\adddot\or Sept\adddot
+  \or Oct\adddot\or Nov\adddot\or Dec\adddot\fi}
+\def\ufrj@mes@spanish#1{\ifcase#1\or enero\or feb\adddot\or marzo\or abr\adddot
+  \or mayo\or jun\adddot\or jul\adddot\or agosto\or sept\adddot\or oct\adddot
+  \or nov\adddot\or dic\adddot\fi}
+\def\ufrj@mes@french#1{\ifcase#1\or janv\adddot\or févr\adddot\or mars\or avril
+  \or mai\or juin\or juil\adddot\or août\or sept\adddot\or oct\adddot
+  \or nov\adddot\or déc\adddot\fi}
+\def\ufrj@mes@italian#1{\ifcase#1\or genn\adddot\or febbr\adddot\or mar\adddot
+  \or apr\adddot\or magg\adddot\or giugno\or luglio\or ag\adddot\or sett\adddot
+  \or ott\adddot\or nov\adddot\or dic\adddot\fi}
+\def\ufrj@mes@german#1{\ifcase#1\or Jan\adddot\or Feb\adddot\or März
+  \or Apr\adddot\or Mai\or Juni\or Juli\or Aug\adddot\or Sept\adddot
+  \or Okt\adddot\or Nov\adddot\or Dez\adddot\fi}
+\let\ufrj@mes@portuguese\ufrj@mes@brazilian
+\let\ufrj@mes@portuges\ufrj@mes@brazilian
+\let\ufrj@mes@brazil\ufrj@mes@brazilian
+\let\ufrj@mes@american\ufrj@mes@english
+\let\ufrj@mes@british\ufrj@mes@english
+\let\ufrj@mes@USenglish\ufrj@mes@english
+\let\ufrj@mes@UKenglish\ufrj@mes@english
+\let\ufrj@mes@ngerman\ufrj@mes@german
+\let\ufrj@mes@austrian\ufrj@mes@german
+\let\ufrj@mes@naustrian\ufrj@mes@german
+\let\ufrj@mes@swissgerman\ufrj@mes@german
+\let\ufrj@mes@nswissgerman\ufrj@mes@german
+% A data de ACESSO e do trabalho, nao da obra: o exemplo da 4.2.11.1 traz a
+% fotografia de lingua inglesa com "1 June 2010" e "Acesso em: 26 maio 2011".
+% Ela saia no idioma da publicacao -- "Acesso em: 26 May 2011" --, e so o
+% verificador de referencias, conferindo de novo (#167), mostrou. O
+% url+urldate liga \if@ufrjmesdotrabalho em volta da data de acesso.
+\newif\if@ufrjmesdotrabalho
+\newcommand*\ufrj@monthlang{}
+\protected\def\ufrj@abntmonth#1{%
+  \ifboolexpr{ test {\iffieldundef{langid}} or bool {@ufrjmesdotrabalho} }
+    {\mkbibmonth{#1}}
+    {\edef\ufrj@monthlang{\thefield{langid}}%
+     \ifcsdef{ufrj@mes@\ufrj@monthlang}
+       {\csname ufrj@mes@\ufrj@monthlang\endcsname{#1}}
+       {\mkbibmonth{#1}}}}
+% A data incerta da 4.3.5 (#168), escrita como o Manual a mostra e impressa como
+% foi escrita. Duas armadilhas, as duas vistas no PDF:
+%
+%   - "[19--]" sairia "[19--]" com meia-risca, porque a fonte de texto liga dois
+%     hifens. O \ufrj@semligadura mete um {} entre eles;
+%   - "[1981?]" perdia o PONTO seguinte: o rastreador de pontuacao do biblatex
+%     olha o "?" -- o "]" e transparente para ele -- e nao repete pontuacao. O
+%     \@ do fim devolve o fator de espaco ao normal, e o ponto volta.
+\ExplSyntaxOn
+\tl_new:N \l__ufrj_ano_tl
+\cs_new_protected:Npn \ufrj_semligadura:n #1
+  { \tl_set:Nx \l__ufrj_ano_tl {#1}
+    \tl_replace_all:Nnn \l__ufrj_ano_tl { -- } { - {} - }
+    \tl_use:N \l__ufrj_ano_tl }
+\cs_set_eq:NN \ufrj@semligadura \ufrj_semligadura:n
+\ExplSyntaxOff
+\protected\def\ufrj@anoliteral{\ufrj@semligadura{\thefield{ufrjyear}}\@}
+% ABNT date (NBR 6023 §4.3.5.5.2): "dia mês. ano" -- without the brazilian "de"
+% between the parts (e.g. "4 fev. 1992", "abr. 1996"). #1=year, #2=month, #3=day
+% field names; the month stays abbreviated, by \ufrj@abntmonth above.
+%
+% A data incerta vale so onde se imprime o ano DO DOCUMENTO -- o campo year e o
+% labelyear da chamada --, e nao na data de acesso nem em nenhuma outra: a
+% incerteza e da publicacao, e "Acesso em: [19--?]" seria absurdo.
+\protected\def\ufrj@abntdate#1#2#3{%
+  \def\ufrj@datacampo{#1}%
+  \ifboolexpr{ ( test {\ifdefstring{\ufrj@datacampo}{year}}
+                 or test {\ifdefstring{\ufrj@datacampo}{labelyear}} )
+               and not test {\iffieldundef{ufrjyear}} }
+    {\ufrj@anoliteral}
+    {\iffieldundef{#3}{}{\stripzeros{\thefield{#3}}\nobreakspace}%
+     \iffieldundef{#2}{}{\ufrj@abntmonth{\thefield{#2}}\iffieldundef{#1}{}{\space}}%
+     \iffieldundef{#1}{}{\stripzeros{\thefield{#1}}}}}
+% A 4.2: "as referencias sao alinhadas somente a margem esquerda (nao utilize
+% o recurso justificar do editor do texto), possibilitando a identificacao de
+% cada documento individualmente" (#118). A lista saia justificada, e o TeX
+% hifenizava para justificar -- um sobrenome ou um titulo partido no fim da
+% linha atrapalha justamente a identificacao que a norma quer. \raggedright
+% alinha a esquerda, e as duas penalidades infinitas desligam a hifenizacao; um
+% URL longo continua quebrando, pelo pacote url, nos pontos que ele escolhe.
+\AtBeginBibliography{%
+  \raggedright
+  \hyphenpenalty=\@M
+  \exhyphenpenalty=\@M
+  \singlespacing                        % entries single-spaced internally (2.4)
+  \setlength{\bibitemsep}{\baselineskip}% one blank line between entries (2.4)
+  \renewcommand*{\mkbibnamefamily}[1]{\ufrj@ucfamily{#1}}%
+  \renewcommand*{\mkbibnameprefix}[1]{\MakeUppercase{#1}}%
+  \let\mkbibdatelong\ufrj@abntdate     % ABNT date format (drop the "de")
+  \let\mkbibdateshort\ufrj@abntdate
+}
+
+% --- Titles: bold for whole-document types; plain for parts; entry-by-title
+%     (no author/editor) -> not bold, first word in CAPS (ABNT 4.2). ---
+% \ufrjUCtitle poe em caixa alta a primeira palavra SIGNIFICATIVA do titulo
+% (4.2 e 4.3.2.14 do Manual; NBR 6023:2025). Se o titulo comeca por artigo ou
+% por monossilabo -- preposicao, contracao ou conjuncao de uma silaba --, ele
+% e a palavra seguinte vao para caixa alta: "A FLOR prometida", "NOS
+% CANAVIAIS, mutilacoes..."; senao, so a primeira: "ANTEPROJETO de lei". Ate
+% 18/09/2026 so o artigo contava, e so em portugues e ingles. As macros
+% delimitadas separam as palavras; \ufrjUCkeep tira o espaco sentinela do fim,
+% para nao sobrar espaco antes da pontuacao seguinte.
+\protected\def\ufrjUCtitle#1{\ufrjUCtitleA#1 \ufrjUCstop}
+\protected\def\ufrjUCtitleA#1 #2\ufrjUCstop{%
+  \ufrjUCifart{#1}
+    {\MakeUppercase{#1}\ifblank{#2}{}{\space\ufrjUCtitleB#2\ufrjUCstop}}%
+    {\MakeUppercase{#1}\ifblank{#2}{}{\space\ufrjUCkeep#2\ufrjUCstop}}}
+\protected\def\ufrjUCtitleB#1 #2\ufrjUCstop{%
+  \MakeUppercase{#1}\ifblank{#2}{}{\space\ufrjUCkeep#2\ufrjUCstop}}
+\protected\def\ufrjUCkeep#1 \ufrjUCstop{#1}
+% As palavras que nao contam (#138, #141): os artigos e os monossilabos --
+% preposicoes, contracoes e conjuncoes de uma silaba -- dos cinco idiomas da
+% classe. A mesma lista serve a caixa alta da entrada pelo titulo (aqui), a
+% ordem alfabetica, que a 4.2 manda fazer sem elas (o mapa de sorttitle, mais
+% abaixo, que tem de trazer as MESMAS palavras -- o rt60 confere), e o corte do
+% titulo na chamada (\ufrj@titulochamada, no ufrj.cbx). Um monossilabo que e
+% palavra plena, como "Sol" ou "Paz", conta: a regra e das palavras que nao sao
+% significativas.
+%
+% \ufrjUCifart{palavra}{se nao conta}{se conta} compara sem caixa. A troca de
+% caixa e a do l3text, que baixa "A" com crase no pdfLaTeX (o \lowercase nao
+% baixa letra acentuada), e a comparacao e de cadeia, que nao depende da
+% categoria dos caracteres.
+\ExplSyntaxOn
+\clist_const:Nn \c_ufrj_naosignificativas_clist
+  {
+    o, a, os, as, um, uma, uns, umas, à, às, ao, aos, com, da, das, de, do,
+    dos, em, na, nas, no, nos, num, nuns, por, sem, sob, e, mas, nem, ou, que,
+    se,
+    the, an, of, in, on, at, to, for, by, and, or, from, with,
+    el, la, los, las, un, una, unos, unas, del, al, en, con, sin, y,
+    le, les, une, des, du, au, aux, et, par, sur, dans, pour,
+    il, lo, gli, uno, di, ai, per, su
+  }
+\str_new:N \l__ufrj_palavra_str
+\bool_new:N \l__ufrj_naosig_bool
+\prg_new_protected_conditional:Npnn \ufrj_se_nao_significativa:n #1 { T , F , TF }
+  {
+    \str_set:Nx \l__ufrj_palavra_str { \text_lowercase:n {#1} }
+    \bool_set_false:N \l__ufrj_naosig_bool
+    \clist_map_inline:Nn \c_ufrj_naosignificativas_clist
+      {
+        \str_if_eq:VnT \l__ufrj_palavra_str {##1}
+          { \bool_set_true:N \l__ufrj_naosig_bool \clist_map_break: }
+      }
+    \bool_if:NTF \l__ufrj_naosig_bool
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+\prg_generate_conditional_variant:Nnn \ufrj_se_nao_significativa:n { V } { T , F , TF }
+\cs_set_eq:NN \ufrjUCifart \ufrj_se_nao_significativa:nTF
+\ExplSyntaxOff
+\DeclareFieldFormat{title}{%
+  \ifboolexpr{ test {\ifnameundef{labelname}} }
+    {#1}%
+    {\mkbibbold{#1}}}
+% First word of the title in CAPS for entry-by-title (ABNT 4.2). The titlecase
+% format receives the RAW title text (the title format above only sees the
+% field-printing commands), so \ufrjUCtitle can split off and uppercase the
+% first word here.
+\DeclareFieldFormat{titlecase}{%
+  \ifboolexpr{ test {\ifnameundef{labelname}} }
+    {\ufrjUCtitle{#1}}%
+    {#1}}
+\DeclareFieldFormat[article,incollection,inbook,inproceedings,suppperiodical,review]{title}{#1}
+\DeclareFieldFormat[thesis]{title}{\mkbibbold{#1}}
+% biblatex's standard style quotes patent (and unpublished) titles; ABNT bolds
+% the title of a whole document, so override those back to bold.
+\DeclareFieldFormat[patent]{title}{\mkbibbold{#1}}
+% Legal documents (NBR 6023 4.2.6): the law's identification/ementa is NOT
+% highlighted; the entry leads with the jurisdiction (entity author, CAPS).
+\DeclareFieldFormat[legislation,jurisdiction,legal]{title}{#1}
+\DeclareFieldFormat[legislation,jurisdiction,legal]{volume}{v\adddot\addnbspace#1}
+\DeclareFieldFormat[legislation,jurisdiction,legal]{number}{n\adddot\addnbspace#1}
+\DeclareFieldFormat{journaltitle}{\mkbibbold{#1}}
+\DeclareFieldFormat{booktitle}{\mkbibbold{#1}}
+\DeclareFieldFormat{maintitle}{\mkbibbold{#1}}
+% Titulo e subtitulo (#131). A 4.3.3: "O titulo deve ser separado do subtitulo
+% por dois pontos. Os titulos dos documentos referenciados devem ser
+% destacados" -- o destaque e do TITULO. O bibmacro title do biblatex separa
+% por ponto, poe titulo e subtitulo dentro do MESMO formato, e o formato de
+% titulo e que aplica o negrito e, na entrada pelo titulo, a caixa alta da
+% primeira palavra: o subtitulo saia depois de ponto, em negrito, e em caixa
+% alta junto. Aqui o titulo vai sozinho dentro do formato, e o subtitulo vem
+% depois, com dois pontos e o formato subtitlecase, que nao muda nada.
+\renewcommand*{\subtitlepunct}{\addcolon\space}
+\DeclareFieldFormat{subtitlecase}{#1}
+\renewbibmacro*{title}{%
+  \ifboolexpr{ test {\iffieldundef{title}} and test {\iffieldundef{subtitle}} }
+    {}
+    {\printtext[title]{\printfield[titlecase]{title}}%
+     \setunit{\subtitlepunct}%
+     \printfield[subtitlecase]{subtitle}%
+     \newunit}%
+  \printfield{titleaddon}}
+
+% --- Pages: ABNT uses "p." (also for ranges); theses use "f." for pagetotal ---
+\DeclareFieldFormat{pagetotal}{#1\addnbspace p\adddot}
+\DeclareFieldFormat[thesis]{pagetotal}{#1\addnbspace f\adddot}
+\DeclareFieldFormat{pages}{p\adddot\addnbspace#1}
+
+% --- Periodical volume / number prefixes ---
+\DeclareFieldFormat[article]{volume}{v\adddot\addnbspace#1}
+\DeclareFieldFormat[article]{number}{n\adddot\addnbspace#1}
+
+% --- "In:" before host title (incollection/inproceedings/inbook) ---
+% Em italico: a 4.2.1.3(c) pede "a expressao: 'In:' em italico", e a 4.1.2.2
+% quer TODA expressao latina em italico (#132).
+\renewbibmacro*{in:}{\printtext{\mkbibemph{\bibstring{in}}\addcolon\space}}
+% "[S. l.]" (sine loco) e "[s. n.]" (sine nomine) sao abreviaturas latinas, e
+% quem as escreve e o autor, no .bib, como local e editora. O mapa de estilo as
+% poe em italico ao ler a base -- \DeclareStyleSourcemap, e nao
+% \DeclareSourcemap, para nao se misturar com o mapa que o aluno declarar no
+% preambulo. "et al." esta nos .lbx, na cadeia andothers.
+\DeclareStyleSourcemap{%
+  \maps[datatype=bibtex]{%
+    \map{\step[fieldsource=location,
+               match=\regexp{\[S\.\s*l\.\]},
+               replace={[\\emph{S. l.}]}]}
+    \map{\step[fieldsource=publisher,
+               match=\regexp{\[s\.\s*n\.\]},
+               replace={[\\emph{s. n.}]}]}
+% A 4.2: "Os artigos e palavras monossilabicas nao sao considerados para
+% efeito de alfabetacao" -- "O PERFIL administrativo brasileiro" alfabeta por
+% PERFIL, e "NOS CANAVIAIS" por CANAVIAIS (#141). O sorting=nyt ordenava pelo
+% titulo inteiro, e a entrada ficava entre os sobrenomes com O. O mapa guarda
+% em sorttitle o titulo sem o artigo ou o monossilabo inicial; o titulo
+% impresso nao muda. As palavras sao as de \c_ufrj_naosignificativas_clist,
+% acima, na mesma ordem (o \regexp so detokeniza, e nao expandiria a lista; o
+% rt60 confere que as duas sao iguais), e o matchi nao distingue caixa.
+    \map{\step[fieldsource=title,
+               matchi=\regexp{\A(o|a|os|as|um|uma|uns|umas|à|às|ao|aos|com|da|das|de|do|dos|em|na|nas|no|nos|num|nuns|por|sem|sob|e|mas|nem|ou|que|se|the|an|of|in|on|at|to|for|by|and|or|from|with|el|la|los|las|un|una|unos|unas|del|al|en|con|sin|y|le|les|une|des|du|au|aux|et|par|sur|dans|pour|il|lo|gli|uno|di|ai|per|su)\s+(.+)\Z},
+               final]
+         \step[fieldset=sorttitle, fieldvalue={$2}]}
+  }%
+}
+
+% --- Titulo original (#135): a 4.3.8.1 manda indicar "o titulo ou o idioma
+%     original, se mencionado na obra", em nota no fim -- "Traducao de: Moving
+%     house." --, e nenhum driver imprimia o campo origtitle. A nota entra antes
+%     do DOI e do endereco, pelo bibmacro que todo driver padrao chama ali.
+\newbibmacro*{ufrj:origtitle}{%
+  \iffieldundef{origtitle}
+    {}
+    {\newunit\newblock
+     \printtext{\bibstring{ufrjtranslationof}\addcolon\space}%
+     \printfield[noformat]{origtitle}}}
+\letbibmacro{ufrj:orig:doi+eprint+url}{doi+eprint+url}
+\renewbibmacro*{doi+eprint+url}{%
+  \usebibmacro{ufrj:origtitle}%
+  \usebibmacro{ufrj:orig:doi+eprint+url}}
+
+% --- DOI (#136): "DOI: https://doi.org/<doi>", antes do "Disponivel em:", como
+%     nos exemplos da 4.2.3.5 e da 4.2.4.3. O formato do biblatex punha a sigla
+%     em \mkbibacro -- versalete, que a Latin Modern Sans nao tem, e o LaTeX
+%     avisava "Font shape T1/lmss/m/sc not available" -- e so o identificador.
+%     Um valor que ja traz o endereco inteiro (quem copiou o link) sai como veio.
+\DeclareFieldFormat{doi}{%
+  DOI\addcolon\space
+  \in@{http}{#1}%
+  \ifin@
+    \ifhyperref{\href{#1}{\nolinkurl{#1}}}{\nolinkurl{#1}}%
+  \else
+    \ifhyperref
+      {\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+      {\nolinkurl{https://doi.org/#1}}%
+  \fi}
+
+% --- Online: "Disponível em: <url>." + "Acesso em: <date>." via lbx strings ---
+\DeclareFieldFormat{url}{\bibstring{availablefrom}\addcolon\space\url{#1}}
+% O 4.2 do manual fecha toda entrada eletronica assim, sem excecao:
+%   Disponivel em: <url>. Acesso em: <data>.
+% O biblatex, por padrao, poe a data de acesso entre parenteses e sem
+% dois-pontos -- "<url> (Acesso em <data>)" --, que e a convencao dele, nao a
+% da norma.
+\DeclareFieldFormat{urldate}{\bibstring{urlseen}\addcolon\space#1}
+% A descricao fisica ("1 carta", "3 fotografias", "1 partitura") vem ANTES do
+% bloco eletronico em todos os exemplos da 4.2. Os drivers padrao do biblatex
+% a imprimem DEPOIS, entao ela e impressa aqui e o campo e limpo, para nao
+% sair duas vezes.
+\renewbibmacro*{url+urldate}{%
+  \iffieldundef{addendum}
+    {}
+    {\printfield{addendum}\clearfield{addendum}%
+     \setunit{\adddot\space}}%
+  \iffieldundef{url}
+    {}
+    {\printfield{url}%
+     \iffieldundef{urlyear}{}{\setunit{\adddot\space}%
+       \@ufrjmesdotrabalhotrue\printurldate\@ufrjmesdotrabalhofalse}}}
+
+% --- ABNT article driver: no "In:"; Journal, Local, v., n., p., date, DOI/URL.
+%     Newspapers (entrysubtype=newspaper, set by the @artigodejornal source map)
+%     differ: the newspaper name (journaltitle) and city, then either
+%       "<date>. <caderno>, p. <pages>"   (when a caderno/section is given), or
+%       "p. <pages>, <date>"              (page before date, when none),
+%     per NBR 6023 §4.2.3.6. ---
+\DeclareBibliographyDriver{article}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \printfield{journaltitle}%
+% "J. Manag. Stud., Oxford": a virgula depois de um titulo abreviado terminado
+% em ponto e engolida pelo rastreador de pontuacao, e a 4.2.3.4 a exige.
+  \iflistundef{location}{}{\printtext{,}\setunit{\space}\printlist{location}}%
+  \iffieldequalstr{entrysubtype}{newspaper}
+    {\iffieldundef{caderno}
+       {\setunit{\addcomma\space}\printfield{pages}%
+        \setunit{\addcomma\space}\printdate}%
+       {\setunit{\addcomma\space}\printdate%
+        \setunit{\adddot\space}\printfield{caderno}%
+        \setunit{\addcomma\space}\printfield{pages}}}%
+    {\setunit{\addcomma\space}\printfield{volume}%
+     \setunit{\addcomma\space}\printfield{number}%
+     \setunit{\addcomma\space}\printfield{pages}%
+     \setunit{\addcomma\space}\printdate}%
+  \newunit\newblock
+  \printfield{doi}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+
+% --- Livro e relatorio (#133). A ordem da ABNT e: responsabilidade. titulo.
+%     edicao. Local: Editora, data. descricao fisica (paginas ou volumes).
+%     (Serie, numero). notas. Os drivers book e report do biblatex poem os
+%     volumes e a serie ANTES da imprenta; estes sao os deles, reordenados.
+%     A 4.3.4 escreve a edicao como numero, ponto e abreviatura ("2. ed.
+%     rev."), e o brazilian.lbx a compunha como ordinal ("3ª ed."); um valor
+%     que nao e numero -- "2. ed. rev." -- sai como foi digitado. A 4.3.6.1 poe
+%     o numero de volumes na descricao fisica ("5 v."). A 4.3.7 poe a serie
+%     "apos todas as indicacoes da descricao fisica [...] entre parenteses",
+%     com a numeracao "separada por virgula": "(Colecao Saber, 13)".
+\DeclareFieldFormat{edition}{%
+  \ifinteger{#1}
+    {#1\adddot\addnbspace\bibstring{edition}}
+    {#1\isdot}}
+\DeclareFieldFormat{volumes}{#1\addnbspace\bibstring{volumes}}
+\newbibmacro*{ufrj:series+number}{%
+  \iffieldundef{series}
+    {}
+    {\printtext[parens]{%
+       \printfield{series}%
+       \setunit*{\addcomma\space}%
+       \printfield{number}}}}
+\DeclareBibliographyDriver{book}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/editor+others/translator+others}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{maintitle+title}%
+  \newunit
+  \printlist{language}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \usebibmacro{byeditor+others}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit
+  \iffieldundef{maintitle}
+    {\printfield{volume}%
+     \printfield{part}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{publisher+location+date}%
+  \newunit\newblock
+  \usebibmacro{chapter+pages}%
+  \newunit
+  \printfield{pagetotal}%
+  \newunit
+  \printfield{volumes}%
+  \newunit\newblock
+  \usebibmacro{ufrj:series+number}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}
+    {\printfield{isbn}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \iftoggle{bbx:related}
+    {\usebibmacro{related:init}%
+     \usebibmacro{related}}
+    {}%
+  \usebibmacro{finentry}}
+% No relatorio, o numero vai com a serie quando ha serie -- "(Relatorios
+% Tecnicos, 12)" --, e com o tipo quando nao ha.
+\DeclareBibliographyDriver{report}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit{\printdelim{nametitledelim}}\newblock
+  \usebibmacro{title}%
+  \newunit
+  \printlist{language}%
+  \newunit\newblock
+  \usebibmacro{byauthor}%
+  \newunit\newblock
+  \printfield{type}%
+  \iffieldundef{series}
+    {\setunit*{\addspace}%
+     \printfield{number}}
+    {}%
+  \newunit\newblock
+  \printfield{version}%
+  \newunit\newblock
+  \usebibmacro{institution+location+date}%
+  \newunit\newblock
+  \usebibmacro{chapter+pages}%
+  \newunit
+  \printfield{pagetotal}%
+  \newunit\newblock
+  \usebibmacro{ufrj:series+number}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \iftoggle{bbx:isbn}
+    {\printfield{isrn}}
+    {}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \newunit\newblock
+  \usebibmacro{addendum+pubstate}%
+  \setunit{\bibpagerefpunct}\newblock
+  \usebibmacro{pageref}%
+  \newunit\newblock
+  \iftoggle{bbx:related}
+    {\usebibmacro{related:init}%
+     \usebibmacro{related}}
+    {}%
+  \usebibmacro{finentry}}
+
+% --- incollection: ABNT puts the host organizer before the booktitle, as
+%     "AUTOR. Parte. In: ORGANIZADOR (Org.). Booktitle. Local: Editora, ano.
+%     p. X-Y." The organizer role string is "Org./Orgs." (see the .lbx). ---
+\newbibmacro*{ufrj:bookeditor}{%
+  \ifnameundef{editor}
+    {}
+    {\printnames{editor}%
+     \setunit*{\addspace}\printtext{\mkbibparens{\usebibmacro{editorstrg}}}%
+     \clearname{editor}%
+     \setunit{\adddot\space}}}
+% A 4.2.1.3 pede, depois de "In:", a referencia completa da monografia --
+% autor, titulo e subtitulo -- "repetindo o autor quando e o mesmo da parte", e
+% os exemplos poem o capitulo antes das paginas, depois de ponto: "cap. 1, p.
+% 23-64" (#134). O driver imprimia so o organizador e o booktitle -- o
+% bookauthor e o booksubtitle sumiam -- e o capitulo vinha depois das paginas,
+% colado na data por virgula ("1994, cap. 3").
+%
+% O titulo do livro vai como o titulo da entrada (#131): destaque so no titulo,
+% e o subtitulo depois de dois pontos. O fim da entrada passa pelo
+% doi+eprint+url, que imprime DOI (#136) e endereco -- antes o driver ia direto
+% ao endereco, e o DOI de um capitulo nao saia.
+\newbibmacro*{ufrj:booktitle}{%
+  \ifboolexpr{ test {\iffieldundef{booktitle}} and test {\iffieldundef{booksubtitle}} }
+    {}
+    {\printtext[booktitle]{\printfield[titlecase]{booktitle}}%
+     \setunit{\subtitlepunct}%
+     \printfield[subtitlecase]{booksubtitle}}}
+\DeclareFieldFormat{chapter}{\bibncpstring{chapter}\addnbspace#1}
+\newbibmacro*{ufrj:partdriver}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{in:}%
+  \ifnameundef{bookauthor}
+    {\usebibmacro{ufrj:bookeditor}}
+    {\printnames{bookauthor}%
+     \setunit{\adddot\space}}%
+  \usebibmacro{ufrj:booktitle}%
+  \newunit\newblock
+  \printfield{edition}%
+  \newunit\newblock
+  \printlist{location}%
+  \setunit*{\addcolon\space}\printlist{publisher}%
+  \setunit*{\addcomma\space}\printdate%
+  \newunit\newblock
+  \printfield{chapter}%
+  \setunit*{\addcomma\space}\printfield{pages}%
+  \newunit\newblock
+  \usebibmacro{doi+eprint+url}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyDriver{incollection}{\usebibmacro{ufrj:partdriver}}
+% A virgula das paginas so vale depois do capitulo: "cap. 1, p. 23-64". Sem
+% capitulo, fica o ponto que fecha a imprenta -- "Companhia das Letras, 1996.
+% p. 7-16." (4.2.1.3) --, e por isso o \setunit* acima, que nao faz nada quando
+% o capitulo nao saiu. Com \setunit, a virgula entrava de todo jeito e tomava o
+% lugar do ponto: "1996, p. 7-16" (#167). O chapter+pages do biblatex, que os
+% drivers de livro e de relatorio usam, tinha o mesmo \setunit.
+\renewbibmacro*{chapter+pages}{%
+  \printfield{chapter}%
+  \setunit*{\bibpagespunct}%
+  \printfield{pages}%
+  \newunit}
+\DeclareBibliographyDriver{inbook}{\usebibmacro{ufrj:partdriver}}
+
+% --- type field: resolve a known bibliography string (babel-aware), else literal ---
+\DeclareFieldFormat{type}{\ifbibstring{#1}{\bibstring{#1}}{#1}}
+
+% --- Thesis: "<type> (em <course>)" using the custom course field (ABNT). ---
+% "(Mestrado em Memoria Social e Documento)": a 4.2.1.1 poe o grau dentro dos
+% parenteses, antes do curso, e deixa o substantivo do documento fora deles --
+% "Dissertacao (Mestrado em ...)". O grau vem do campo ufrjdegree, que o
+% sourcemap preenche junto com o tipo.
+% O grau sai do proprio tipo do trabalho, que ja e uma chave de string; passar
+% a chave por um campo e depois resolve-la com \ifbibstring nao funciona,
+% porque \thefield nao se expande onde \ifbibstring precisa. Um campo
+% ufrjdegree preenchido a mao pelo autor tem precedencia.
+\newcommand*\ufrj@degword{%
+  \iffieldundef{ufrjdegree}
+    {\iffieldequalstr{type}{mscdiss}{\bibstring{ufrjmscdeg}}{%
+     \iffieldequalstr{type}{mathesis}{\bibstring{ufrjmscdeg}}{%
+     \iffieldequalstr{type}{dscthesis}{\bibstring{ufrjdscdeg}}{%
+     \iffieldequalstr{type}{phdthesis}{\bibstring{ufrjphddeg}}{%
+     \iffieldequalstr{type}{tcc}{\bibstring{ufrjtccdeg}}{}}}}}}
+    {\printfield{ufrjdegree}}}
+% O grupo entre parenteses da 4.3.8.3, "grau (...) e curso entre parenteses"
+% (#137). Tres casos, e nenhum deles e "( em Engenharia...)", que era o que saia
+% quando o tipo era digitado por extenso e o grau, portanto, nao era conhecido:
+%   grau conhecido e curso  -> "(Mestrado em Engenharia Civil)"
+%   grau conhecido, sem curso -> "(Mestrado)"   -- o @mastersthesis do JabRef
+%   so o curso              -> "(Engenharia Metalurgica e de Materiais)"
+% O grau e conhecido quando a entrada traz ufrjdegree, ou quando o tipo e um dos
+% que a classe reconhece -- os dela (mscdiss, dscthesis, tcc) e os dois do
+% BibTeX (mathesis e phdthesis, que o biber poe no lugar de @mastersthesis e
+% @phdthesis).
+\newcommand*\ufrj@ifdegknown[2]{%
+  \iffieldundef{ufrjdegree}
+    {\ifboolexpr{ test {\iffieldequalstr{type}{mscdiss}}
+                  or test {\iffieldequalstr{type}{mathesis}}
+                  or test {\iffieldequalstr{type}{dscthesis}}
+                  or test {\iffieldequalstr{type}{phdthesis}}
+                  or test {\iffieldequalstr{type}{tcc}} }
+       {#1}{#2}}
+    {#1}}
+\newbibmacro*{ufrj:degree+course}{%
+  \ufrj@ifdegknown
+    {\printtext[parens]{%
+       \ufrj@degword
+       \iffieldundef{course}
+         {}
+         {\addspace\ufrjstring{in:}\addspace\printfield[noformat]{course}}}}
+    {\iffieldundef{course}
+       {}
+       {\printtext[parens]{\printfield[noformat]{course}}}}}
+% A ordem da 4.2.1.1 para tese e dissertacao:
+%   AUTOR. Titulo. ano. NNN f. Tipo (Grau em Curso) -- Instituicao, Local, ano.
+% A data aparece duas vezes de proposito, como nos exemplos do manual: uma
+% depois do titulo, outra fechando a nota de tese.
+\DeclareBibliographyDriver{thesis}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \printdate%
+  \newunit\newblock
+  \printfield{pagetotal}%
+  \newunit\newblock
+  \printfield{type}%
+  \setunit{\addspace}\usebibmacro{ufrj:degree+course}%
+% O travessao antes da vinculacao academica vai com \setunit, e nao com
+% \setunit*: o asterisco so dispara se o campo anterior imprimiu alguma coisa,
+% e sem curso a instituicao colava no tipo -- "Tese Universidade...".
+  \iflistundef{institution}
+    {}
+    {\setunit{\addspace\textemdash\addspace}\printlist{institution}}%
+  \setunit*{\addcomma\space}\printlist{location}%
+  \setunit*{\addcomma\space}\printdate%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+% --- Games / audiovisual: render the custom fields (artist, platform,
+%     director, producer, version) the generic misc driver ignores. ---
+\newbibmacro*{ufrj:media}{%
+  \iflistundef{artist}{}{\setunit{\addperiod\space}%
+    \printtext{\ufrjstring{art}\addcolon\space}\printlist{artist}}%
+  \iffieldundef{platform}{}{\setunit{\addperiod\space}%
+    \printtext{\ufrjstring{platform}\addcolon\space}\printfield{platform}}%
+  \ifnameundef{director}{}{\setunit{\addperiod\space}%
+    \printtext{\ufrjstring{directedby}\addcolon\space}%
+    \printnames[ufrj:direta]{director}}%
+  \ifnameundef{producer}{}{\setunit{\addperiod\space}%
+    \printtext{\ufrjstring{producedby}\addcolon\space}%
+    \printnames[ufrj:direta]{producer}}}
+\newbibmacro*{ufrj:mediadriver}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{ufrj:media}%
+% A 4.3.4 trata a versao de documento eletronico como a edicao, e ela vai no
+% lugar da edicao: antes da imprenta (#143). Saia no fim.
+  \newunit\newblock
+  \printfield{version}%
+  \newunit\newblock
+  \usebibmacro{ufrj:imprenta}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+% --- Publicacao periodica (4.2.3.1 a 4.2.3.3) -----------------------------
+% O titulo do periodico vai INTEIRO em caixa alta, e nao so a primeira palavra
+% como numa obra sem autor: e a forma dos exemplos do manual. Sem driver
+% proprio saia o default do biblatex -- "SAO Paulo Medical Journal (1941)." --,
+% sem local, sem editora e com o ano entre parenteses.
+\DeclareFieldFormat[periodical,suppperiodical]{title}{\MakeUppercase{#1}}
+\DeclareFieldFormat[periodical,suppperiodical]{volume}{v\adddot\addnbspace#1}
+\DeclareFieldFormat[periodical,suppperiodical]{number}{n\adddot\addnbspace#1}
+\DeclareBibliographyDriver{periodical}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+% Pelo campo, e nao pelo bibmacro: o bibmacro `title' passa pelo formato
+% `titlecase', e num periodico -- que nao tem autor -- ele nao chegava a
+% imprimir coisa nenhuma. A entrada saia comecando por um ponto solto.
+  \printfield{title}%
+  \newunit\newblock
+  \printlist{location}%
+  \iflistundef{publisher}{}{\setunit*{\addcolon\space}\printlist{publisher}}%
+  \setunit*{\addcomma\space}\printfield{volume}%
+  \setunit*{\addcomma\space}\printfield{number}%
+  \setunit*{\addcomma\space}\printdate%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyDriver{suppperiodical}{%
+  \usedriver{}{periodical}\usebibmacro{finentry}}
+% --- Eventos (4.2.4) --------------------------------------------------------
+% O nome do evento vai em caixa alta, seguido do numero da edicao, do ano e da
+% cidade -- "ENCONTRO ANUAL DA ANPAD, 14., 1982, Florianopolis." --, e so
+% depois vem o titulo dos anais, que e o elemento em destaque. Por isso o nome
+% do evento tem campo proprio (|eventtitle|, sinonimo |evento|) em vez de vir
+% empacotado no titulo: nada mais na entrada vai para caixa alta.
+\DeclareFieldFormat{eventtitle}{\MakeUppercase{#1}}
+% "Anais [...]" nao e uma obra entrada pelo titulo: quem faz as vezes de
+% cabeca da entrada e o nome do evento, ja em caixa alta. Sem esta declaracao
+% o titulo dos anais saia "ANAIS [...]" e ainda perdia o ponto que o separa
+% da imprenta.
+\DeclareFieldFormat[proceedings]{title}{#1}
+\DeclareFieldFormat[proceedings,inproceedings]{number}{#1\adddot}
+\DeclareFieldFormat[proceedings,inproceedings]{volume}{v\adddot\addnbspace#1}
+\newbibmacro*{ufrj:evento}{%
+  \printfield{eventtitle}%
+  \setunit*{\addcomma\space}\printfield{number}%
+  \setunit*{\addcomma\space}\printeventdate%
+  \setunit*{\addcomma\space}\printfield{venue}}
+\DeclareBibliographyDriver{proceedings}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{ufrj:evento}%
+  \newunit\newblock
+% O ponto que separa o titulo dos anais da imprenta e literal: o rastreador de
+% pontuacao do biblatex nao reconhece o fim de um titulo terminado em "]", e
+% nem \newunit nem \adddot produziam alguma coisa ali.
+  \iffieldundef{title}{}{\printfield{title}\printtext{.}}%
+  \setunit{\space}\newblock
+  \usebibmacro{ufrj:imprenta}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyDriver{inproceedings}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{in:}%
+  \usebibmacro{ufrj:evento}%
+  \newunit\newblock
+  \iffieldundef{booktitle}{}{\printfield{booktitle}\printtext{.}}%
+  \setunit{\space}\newblock
+  \usebibmacro{ufrj:imprenta}%
+  \newunit\newblock
+  \printfield{volume}%
+  \setunit*{\addcomma\space}\printfield{pages}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyDriver{game}{\usebibmacro{ufrj:mediadriver}}
+\DeclareBibliographyDriver{videogame}{\usebibmacro{ufrj:mediadriver}}
+\DeclareBibliographyDriver{boardgame}{\usebibmacro{ufrj:mediadriver}}
+\DeclareBibliographyDriver{movie}{\usebibmacro{ufrj:mediadriver}}
+\DeclareBibliographyDriver{tvshow}{\usebibmacro{ufrj:mediadriver}}
+% Cartographic document (map, NBR 6023 4.2.12): like a book (author/title/
+% imprenta) plus the mandatory scale ("Escala 1:N").
+\DeclareFieldFormat{scale}{\bibstring{ufrjscale}\addnbspace#1}
+% O dois-pontos separa local e editora; sem editora ele vazava para a data
+% ("Recife: 1976"), e a 4.2.12 quer "Recife, 1976". Por isso a guarda.
+\newbibmacro*{ufrj:imprenta}{%
+  \printlist{location}%
+  \iflistundef{publisher}
+    {}
+    {\setunit*{\addcolon\space}\printlist{publisher}}%
+  \setunit*{\addcomma\space}\printdate}
+\DeclareBibliographyDriver{map}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{ufrj:imprenta}%
+  \newunit\newblock
+% "Recife, 1976. 71 fotografias. Escala 1: 20.000." -- a descricao fisica vem
+% ANTES da escala, e por isso ela nao pode esperar pelo bloco eletronico.
+  \iffieldundef{addendum}{}{\printfield{addendum}\clearfield{addendum}}%
+  \newunit\newblock
+  \printfield{scale}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+% Patent (NBR 6023 4.2.5): inventor. \textbf{title}. Depositante: holder. type
+% number. date. The holder (depositante) is printed in normal case, not the
+% ALL-CAPS family treatment the bibliography gives the leading author.
+\newbibmacro*{ufrj:depositor}{%
+  \ifnameundef{holder}
+    {}
+    {\printtext{\bibstring{depositor}\addcolon\space}%
+     \begingroup
+       \def\mkbibnamefamily##1{##1}%
+       \def\mkbibnameprefix##1{##1}%
+       \printnames{holder}%
+     \endgroup}}
+% O procurador vem logo depois, como nos elementos essenciais da 4.2.5:
+% "Depositante: nome/titular (se houver). Procurador: nome (se houver). Numero
+% da patente." Nao havia campo para ele, e o gabarito do BERTAZZOLI omitia o
+% procurador que o Manual imprime (#167).
+\newbibmacro*{ufrj:attorney}{%
+  \ifnameundef{attorney}
+    {}
+    {\printtext{\bibstring{ufrjattorney}\addcolon\space}%
+     \printnames[ufrj:direta]{attorney}}}
+% A correspondencia da 4.2.2. Nao ha driver proprio porque nao e preciso: o de
+% `misc' produz exatamente a referencia que o Manual imprime -- autor, titulo
+% entre colchetes, a nota com o destinatario, local, data e o addendum com o
+% suporte. O alias existe para que o biblatex pare de avisar que caiu no driver
+% de reserva; sem ele o aviso saia uma vez por carta, em toda compilacao.
+%
+% ACOPLAMENTO: se algum dia a 4.2.2 pedir forma diferente da do `misc', e aqui
+% que entra o \DeclareBibliographyDriver{letter}.
+\DeclareBibliographyAlias{letter}{misc}
+\DeclareBibliographyDriver{patent}{%
+  \usebibmacro{bibindex}%
+  \usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{ufrj:depositor}%
+  \newunit\newblock
+  \usebibmacro{ufrj:attorney}%
+  \newunit\newblock
+  \printfield{type}%
+  \setunit*{\addspace}\printfield{number}%
+  \newunit\newblock
+% A 4.2.5 fecha a patente com as duas datas, nomeadas: "Deposito: 27 jan. 2006.
+% Concessao: 25 mar. 2008." Sem elas so saia o ano.
+  \iffieldundef{filingdate}
+    {}
+    {\printtext{\bibstring{ufrjfiling}\addcolon\space}\printfield{filingdate}%
+     \setunit{\adddot\space}}%
+  \iffieldundef{grantdate}
+    {}
+    {\printtext{\bibstring{ufrjgrant}\addcolon\space}\printfield{grantdate}}%
+  \ifboolexpr{ test {\iffieldundef{filingdate}} and test {\iffieldundef{grantdate}} }
+    {\printdate}
+    {}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+% Exotic ABNT types that biblatex's standard style leaves without a driver:
+% give each a baseline (book-like for published docs: norma/partitura; misc for
+% the rest) so they print. Per-type ABNT refinements can follow later.
+% \usedriver desliga o \finentry do driver chamado, porque quem chama e que
+% deve fechar a entrada -- e aqui ninguem fechava. Resultado: norma, partitura,
+% audiovisual, iconografico, obra de arte, tridimensional e conjunto de dados
+% saiam sem o ponto final, que a 4.2 poe em toda referencia.
+\DeclareBibliographyDriver{standard}{\usedriver{}{book}\usebibmacro{finentry}}
+\DeclareBibliographyDriver{music}{\usedriver{}{book}\usebibmacro{finentry}}
+% Legal documents (NBR 6023 4.2.6-4.2.8): jurisdiction/entity (CAPS author),
+% the law id + ementa (plain, not bold), then location and date.
+\newbibmacro*{ufrj:legaldriver}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+% Jurisprudencia: "Relator: <nome>" ou "Relatora: <nome>" depois do titulo da
+% decisao, e a data do julgamento logo em seguida, separada por virgula: a
+% 4.2.6.2(i) pede a data "precedido da expressao 'julgado em' e da data
+% abreviada", como no segundo exemplo dela -- "Relatora: Min. Ellen Gracie,
+% julgado em 29 nov. 2005." O rotulo era a palavra "Relator" escrita no codigo,
+% em qualquer idioma, e a data do julgamento nao tinha lugar: quem a quisesse a
+% digitava no campo do local (#169).
+  \ifboolexpr{ test {\iffieldundef{relator}} and test {\iffieldundef{relatora}} }
+    {}
+    {\iffieldundef{relatora}
+       {\printtext{\bibstring{ufrjrelator}\addcolon\space}\printfield{relator}}
+       {\printtext{\bibstring{ufrjrelatora}\addcolon\space}\printfield{relatora}}%
+     \ifboolexpr{ test {\ifentrytype{jurisdiction}} and not test {\iffieldundef{year}} }
+       {\setunit{\addcomma\space}%
+        \printtext{\bibstring{ufrjjudged}\addspace}\printdate\clearfield{year}}
+       {}%
+     \newunit\newblock}%
+  \printfield{edition}%
+  \newunit\newblock
+  \printlist{location}%
+% A 4.2.6 traz o veiculo de publicacao com volume, numero e pagina -- "Sao
+% Paulo, v. 62, n. 3, p. 217-220, 1998." --, que se perdiam por completo.
+  \iflistundef{publisher}{}{\setunit*{\addcolon\space}\printlist{publisher}}%
+  \setunit*{\addcomma\space}\printfield{volume}%
+  \setunit*{\addcomma\space}\printfield{number}%
+  \setunit*{\addcomma\space}\printfield{pages}%
+  \setunit{\addcomma\space}\printdate%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+% 4.2.14: "UNIVERSIDADE ... Rio de Janeiro, 1998. Disponivel em: ..." -- o
+% driver padrao do biblatex para @online nao imprime o local.
+\DeclareBibliographyDriver{online}{%
+  \usebibmacro{bibindex}\usebibmacro{begentry}%
+  \usebibmacro{author/translator+others}%
+  \setunit{\labelnamepunct}\newblock
+  \usebibmacro{title}%
+  \newunit\newblock
+  \usebibmacro{ufrj:imprenta}%
+  \newunit\newblock
+  \printfield{note}%
+  \newunit\newblock
+  \usebibmacro{url+urldate}%
+  \usebibmacro{finentry}}
+\DeclareBibliographyDriver{legislation}{\usebibmacro{ufrj:legaldriver}}
+\DeclareBibliographyDriver{jurisdiction}{\usebibmacro{ufrj:legaldriver}}
+\DeclareBibliographyDriver{legal}{\usebibmacro{ufrj:legaldriver}}
+% Audio e video vao pelo driver de midia, que imprime diretor e produtor --
+% "Producao de Jorge Ramos de Andrade." da 4.2.9. O driver misc os ignorava.
+\DeclareBibliographyDriver{audio}{\usebibmacro{ufrj:mediadriver}}
+\DeclareBibliographyDriver{video}{\usebibmacro{ufrj:mediadriver}}
+\DeclareBibliographyDriver{software}{\usedriver{}{misc}\usebibmacro{finentry}}
+\DeclareBibliographyDriver{image}{\usedriver{}{misc}\usebibmacro{finentry}}
+\DeclareBibliographyDriver{artwork}{\usedriver{}{misc}\usebibmacro{finentry}}
+\DeclareBibliographyDriver{performance}{\usedriver{}{misc}\usebibmacro{finentry}}
+\DeclareBibliographyDriver{dataset}{\usedriver{}{misc}\usebibmacro{finentry}}
+
+% --- biber source map: Portuguese synonyms (entry types + fields) + thesis family ---
+\DeclareSourcemap{%
+  \maps[datatype=bibtex]{%
+    % entry-type PT synonyms -> canonical English
+    \map{\step[typesource=livro,typetarget=book]}
+    \map{\step[typesource=artigo,typetarget=article]}
+    \map{\step[typesource=artigodejornal,typetarget=article,final]\step[fieldset=entrysubtype,fieldvalue=newspaper]}
+    \map{\step[typesource=partedelivro,typetarget=incollection]}
+    \map{\step[typesource=emlivro,typetarget=inbook]}
+    \map{\step[typesource=verbete,typetarget=inreference]}
+    \map{\step[typesource=anais,typetarget=proceedings]}
+    \map{\step[typesource=trabalhodeevento,typetarget=inproceedings]}
+    \map{\step[typesource=periodico,typetarget=periodical]}
+    \map{\step[typesource=relatorio,typetarget=report]}
+    \map{\step[typesource=relatoriotecnico,typetarget=report]}
+    \map{\step[typesource=manual,typetarget=manual]}
+    \map{\step[typesource=correspondencia,typetarget=letter]}
+    \map{\step[typesource=patente,typetarget=patent]}
+    \map{\step[typesource=diverso,typetarget=misc]}
+    \map{\step[typesource=jogo,typetarget=game]}
+    \map{\step[typesource=jogoeletronico,typetarget=videogame]}
+    \map{\step[typesource=jogodetabuleiro,typetarget=boardgame]}
+    \map{\step[typesource=filme,typetarget=movie]}
+    \map{\step[typesource=serietv,typetarget=tvshow]}
+    \map{\step[typesource=programadetv,typetarget=tvshow]}
+    % Exotic ABNT types (NBR 6023 4.2.5-4.2.14); targets are biblatex-native
+    % except map (declared in ufrj.dbx).
+    \map{\step[typesource=legislacao,typetarget=legislation]}
+    \map{\step[typesource=atonormativo,typetarget=legislation]}
+    \map{\step[typesource=jurisprudencia,typetarget=jurisdiction]}
+    \map{\step[typesource=documentojuridico,typetarget=legal]}
+    \map{\step[typesource=documentocivil,typetarget=legal]}
+    \map{\step[typesource=norma,typetarget=standard]}
+    \map{\step[typesource=partitura,typetarget=music]}
+    \map{\step[typesource=iconografico,typetarget=image]}
+    \map{\step[typesource=obradearte,typetarget=artwork]}
+    \map{\step[typesource=tridimensional,typetarget=artwork]}
+    \map{\step[typesource=cartografico,typetarget=map]}
+    \map{\step[typesource=mapa,typetarget=map]}
+    \map{\step[typesource=audiovisual,typetarget=video]}
+    \map{\step[typesource=conjuntodedados,typetarget=dataset]}
+    \map{\step[typesource=fasciculo,typetarget=suppperiodical]}
+    \map{\step[typesource=trabalhoapresentado,typetarget=unpublished]}
+    % thesis family: retype to thesis and preset the (babel-aware) type word
+    \map{\step[typesource=tese,typetarget=thesis]}
+    \map{\step[typesource=dissertacao,typetarget=thesis]}
+    \map{\step[typesource=masterdissertation,typetarget=thesis,final]\step[fieldset=type,fieldvalue=mscdiss]}
+    \map{\step[typesource=mscdissertation,typetarget=thesis,final]\step[fieldset=type,fieldvalue=mscdiss]}
+    \map{\step[typesource=dissertacaomestrado,typetarget=thesis,final]\step[fieldset=type,fieldvalue=mscdiss]}
+    \map{\step[typesource=dscthesis,typetarget=thesis,final]\step[fieldset=type,fieldvalue=dscthesis]}
+    \map{\step[typesource=tesedoutorado,typetarget=thesis,final]\step[fieldset=type,fieldvalue=dscthesis]}
+    \map{\step[typesource=phdthesis,typetarget=thesis,final]\step[fieldset=type,fieldvalue=phdthesis]}
+    \map{\step[typesource=tesephd,typetarget=thesis,final]\step[fieldset=type,fieldvalue=phdthesis]}
+    \map{\step[typesource=tcc,typetarget=thesis,final]\step[fieldset=type,fieldvalue=tcc]}
+    % field PT synonyms (unaccented) -> canonical English
+    \map{\step[fieldsource=periodico,fieldtarget=journaltitle]}
+    \map{\step[fieldsource=revista,fieldtarget=journaltitle]}
+    \map{\step[fieldsource=jornal,fieldtarget=journaltitle]}
+    \map{\step[fieldsource=titulo,fieldtarget=title]}
+    \map{\step[fieldsource=subtitulo,fieldtarget=subtitle]}
+    \map{\step[fieldsource=autor,fieldtarget=author]}
+    \map{\step[fieldsource=editora,fieldtarget=publisher]}
+    \map{\step[fieldsource=local,fieldtarget=location]}
+    \map{\step[fieldsource=ano,fieldtarget=year]}
+    \map{\step[fieldsource=data,fieldtarget=date]}
+    \map{\step[fieldsource=edicao,fieldtarget=edition]}
+    \map{\step[fieldsource=paginas,fieldtarget=pages]}
+    \map{\step[fieldsource=numero,fieldtarget=number]}
+    \map{\step[fieldsource=tradutor,fieldtarget=translator]}
+    \map{\step[fieldsource=organizador,fieldtarget=editor]}
+    \map{\step[fieldsource=instituicao,fieldtarget=institution]}
+    \map{\step[fieldsource=tipo,fieldtarget=type]}
+    \map{\step[fieldsource=nota,fieldtarget=note]}
+    \map{\step[fieldsource=dataacesso,fieldtarget=urldate]}
+    \map{\step[fieldsource=curso,fieldtarget=course]}
+    \map{\step[fieldsource=grau,fieldtarget=ufrjdegree]}
+    \map{\step[fieldsource=artista,fieldtarget=artist]}
+    \map{\step[fieldsource=plataforma,fieldtarget=platform]}
+    \map{\step[fieldsource=diretor,fieldtarget=director]}
+    \map{\step[fieldsource=produtor,fieldtarget=producer]}
+    \map{\step[fieldsource=versao,fieldtarget=version]}
+    \map{\step[fieldsource=escala,fieldtarget=scale]}
+    \map{\step[fieldsource=evento,fieldtarget=eventtitle]}
+    \map{\step[fieldsource=dataevento,fieldtarget=eventdate]}
+    \map{\step[fieldsource=localevento,fieldtarget=venue]}
+    \map{\step[fieldsource=deposito,fieldtarget=filingdate]}
+    \map{\step[fieldsource=concessao,fieldtarget=grantdate]}
+    \map{\step[fieldsource=procurador,fieldtarget=attorney]}
+    % A data incerta da 4.3.5 (#168). O ano escrito como o Manual o mostra --
+    % "[1981?]", "[ca. 1977]", "[197-]", "[197-?]", "[19--]", "[19--?]",
+    % "[1071 ou 1072]", "[1987]" -- nao e numero: o biber avisaria "not an
+    % integer - this will probably not sort properly", e a lista ordenaria pelo
+    % texto. O literal passa para ufrjyear, que e o que a classe imprime, e o
+    % year fica com o ano que ele contem: "[197-]" ordena em 1970, "[19--?]" em
+    % 1900, "[ca. 1977]" em 1977. Quem escreve o ano como numero nao passa por
+    % nada disto -- o primeiro passo encerra o mapa.
+    \map{
+      \step[fieldsource=year, notmatch=\regexp{\A\s*\d+\s*\Z}, final]
+      \step[fieldset=ufrjyear, origfieldval]
+      \step[fieldsource=year, match=\regexp{\A[^\d]*(\d{4}).*\Z}, replace={$1}]
+      \step[fieldsource=year, match=\regexp{\A[^\d]*(\d{3})[-\x{2013}].*\Z}, replace={${1}0}]
+      \step[fieldsource=year, match=\regexp{\A[^\d]*(\d{2})[-\x{2013}]{2}.*\Z}, replace={${1}00}]
+      \step[fieldsource=year, notmatch=\regexp{\A\d+\Z}, null]
+    }
+    % caderno e campo da classe (a secao do jornal); newspapersection e o nome
+    % em ingles, e e o que as bases da entrega usam.
+    \map{\step[fieldsource=newspapersection,fieldtarget=caderno]}
+  }%
+}
+
+% --- ABNT list layout: flush left, single spacing, blank line between entries ---
+\setlength{\bibhang}{0pt}
+\setlength{\bibitemsep}{\baselineskip}
+
+%</bbx>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{ufrj.cbx}}
+%    \begin{coppebibcode}
+%<*cbx>
+\ProvidesFile{ufrj.cbx}[2026/12/16 v5.1 CoppeTeX ABNT author-date citations]
+% Author-date is the CoppeTeX 4.1 default. authoryear-comp gives compressed
+% author-year cites with normal-caps names (post-2020 rule) out of the box.
+\RequireCitationStyle{authoryear-comp}
+% A data da CHAMADA sai pelo mesmo formato da lista. A classe troca o
+% \mkbibdatelong dentro da bibliografia, e a chamada ficava com o do biblatex:
+% a obra de data incerta saia "(ALFA, 1981)" na chamada e "[1981?]" na
+% referencia, que e o ano numerico que o sourcemap deriva para ordenar (#168).
+% O \AtEveryCite vale so dentro do comando de citacao.
+\AtEveryCite{%
+  \let\mkbibdatelong\ufrj@abntdate
+  \let\mkbibdateshort\ufrj@abntdate}
+
+% --- NBR 10520:2023 author separator -----------------------------------------
+% Parenthetical citations separate authors with ";" -> (Silva; Souza, 2020).
+% Narrative citations (\textcite, natbib \citet) keep comma + "e/and" ->
+% Silva, Souza e Oliveira (2020). The reference list keeps its own ";" via
+% ufrj.bbx ([bib,biblist]); these contextless formats cover the cite side.
+\DeclareDelimFormat{multinamedelim}{\addsemicolon\space}
+\DeclareDelimFormat{finalnamedelim}{\addsemicolon\space}
+\DeclareDelimFormat[textcite]{multinamedelim}{\addcomma\space}
+\DeclareDelimFormat[textcite]{finalnamedelim}{\addspace\bibstring{and}\space}
+
+% --- Chamada pela entrada de titulo (4.1.1.1.2 e 4.1.1.2a, #138) --------------
+% "A indicacao e feita [...] pelo titulo de entrada, seguido do ano de publicacao
+% do documento, separados por virgula e entre parenteses", com "letras iniciais
+% maiusculas e o restante em minuscula" -- e o exemplo e "(Ingles, 2012, p. 7)"
+% para "INGLES: guia de conversacao". O authoryear-comp poe o titulo em italico
+% (ou entre aspas, conforme o tipo da entrada) e o separa do ano por espaco:
+% "(Guia 2012, p. 7)". O formato com asterisco limpa os formatos por tipo, e o
+% delimitador entre titulo e ano passa a virgula. A caixa alta da primeira
+% palavra e coisa da LISTA (o formato titlecase), e nao chega a chamada.
+\DeclareFieldFormat*{citetitle}{#1}
+\DeclareDelimFormat{nonameyeardelim}{\addcomma\space}
+% O corte do titulo (NBR 10520:2023, 6.1.1.4, a edicao que o Manual adota).
+% A chamada pelo titulo se faz pela unica palavra, se o titulo tem uma --
+% "(Ingles, 2012, p. 7)" --; pela primeira palavra seguida de [...], se tem
+% mais -- "(Anteprojeto [...], 1987, p. 55)" para "ANTEPROJETO de lei" --; e,
+% se comeca por artigo ou monossilabo, por ele, pela palavra seguinte e por
+% [...]: "(A flor [...], 1995, p. 4)", "(Nos canaviais [...], 1995, p. 12)".
+% O Manual so diz "pelo titulo de entrada", e a classe deixava o titulo
+% inteiro. O titulo e o que vem antes do subtitulo -- que esta no campo
+% subtitle ou, digitado junto, depois de ": " no proprio title --, e a
+% pontuacao que fecha a palavra cortada sai. As palavras que nao contam sao as
+% do ufrj.bbx (\c_ufrj_naosignificativas_clist). O shorttitle, quando o autor o
+% da, vence. So a chamada muda: o \citetitle continua com o titulo inteiro.
+% O \@ depois do [...] devolve o fator de espaco neutro: o rastreador de
+% pontuacao do biblatex le o fator de espaco, o "]" nao o muda, e os pontos do
+% [...] passavam por fim de frase -- a virgula antes do ano sumia.
+\ExplSyntaxOn
+\seq_new:N \l__ufrj_tit_seq
+\tl_new:N \l__ufrj_tit_tl
+\tl_new:N \l__ufrj_pal_tl
+\tl_const:Nx \c__ufrj_doispontos_tl { \c_colon_str \c_space_tl }
+\cs_generate_variant:Nn \seq_set_split:Nnn { NV }
+\cs_new_protected:Npn \__ufrj_sem_pontuacao:N #1
+  { \regex_replace_once:nnN { [,.;\x{3A}]+ \Z } { } #1 }
+\cs_new_protected:Npn \ufrj_titulo_chamada:n #1
+  {
+    \seq_set_split:NVn \l__ufrj_tit_seq \c__ufrj_doispontos_tl {#1}
+    \tl_set:Nx \l__ufrj_tit_tl { \seq_item:Nn \l__ufrj_tit_seq { 1 } }
+    \seq_set_split:NnV \l__ufrj_tit_seq { ~ } \l__ufrj_tit_tl
+    \seq_remove_all:Nn \l__ufrj_tit_seq { }
+    \int_compare:nNnTF { \seq_count:N \l__ufrj_tit_seq } < { 2 }
+      {
+        \__ufrj_sem_pontuacao:N \l__ufrj_tit_tl
+        \l__ufrj_tit_tl
+      }
+      {
+        \seq_pop_left:NN \l__ufrj_tit_seq \l__ufrj_pal_tl
+        \ufrj_se_nao_significativa:VT \l__ufrj_pal_tl
+          {
+            \l__ufrj_pal_tl \c_space_tl
+            \seq_pop_left:NN \l__ufrj_tit_seq \l__ufrj_pal_tl
+          }
+        \__ufrj_sem_pontuacao:N \l__ufrj_pal_tl
+        \l__ufrj_pal_tl
+        \seq_if_empty:NF \l__ufrj_tit_seq { \c_space_tl [...] \@ }
+      }
+  }
+\cs_set_eq:NN \ufrj@titulochamada \ufrj_titulo_chamada:n
+\ExplSyntaxOff
+\DeclareFieldFormat{ufrj:titulochamada}{%
+  \iffieldundef{shorttitle}{\ufrj@titulochamada{#1}}{#1}}
+\renewbibmacro*{cite:label}{%
+  \iffieldundef{label}
+    {\printtext[bibhyperref]{\printfield[ufrj:titulochamada]{labeltitle}}}
+    {\printtext[bibhyperref]{\printfield{label}}}}
+
+% --- Entidade com orgao subordinado na chamada (4.1.1.2 e 4.4.1, #144) ---------
+% A 4.1.1.2 cita a obra de entidade pela ENTRADA, com as iniciais maiusculas e
+% o resto em minuscula -- "(Organizacao Mundial da Saude, 2010)", "(IBGE,
+% 2011)" --, e a de entidade governamental so pela jurisdicao: "(Brasil, 1995)"
+% para "BRASIL. Ministerio da Administracao Federal..." na lista. A NBR
+% 10520:2023 diz o mesmo em 6.1.1.2 e 6.1.1.3, e a 4.4.1 manda a chamada seguir
+% a entrada da referencia, "mas nao quanto a grafia".
+%
+% O autor digita o nome como ele se escreve -- {{Brasil. Ministerio da
+% Educacao}} --, e a caixa alta da lista e do \ufrj@ucfamily do ufrj.bbx. A
+% chamada precisa so da ENTRADA, o primeiro segmento do nome, tal como foi
+% digitado: "(Brasil, 1995)", "(Rio de Janeiro (Estado), 2000)", e a sigla fica
+% como e, "(IBGE, 2011)". A divisao e a mesma do ufrj.bbx. Vale para nome sem
+% prenome com ". " no meio; o shortauthor, quando o autor o da, vence sempre:
+% e ele que vira o labelname.
+\ExplSyntaxOn
+\cs_new_protected:Npn \ufrj_entidade_chamada:n #1
+  {
+    \__ufrj_nome_segmentos:o {#1}
+    \seq_item:Nn \l__ufrj_nome_seq { 1 }
+  }
+\prg_new_protected_conditional:Npnn \ufrj_se_hierarquia:N #1 { TF }
+  {
+    \__ufrj_nome_segmentos:o {#1}
+    \int_compare:nNnTF { \seq_count:N \l__ufrj_nome_seq } > { 1 }
+      { \prg_return_true: }
+      { \prg_return_false: }
+  }
+\cs_set_eq:NN \ufrj@entidadechamada \ufrj_entidade_chamada:n
+\cs_set_eq:NN \ufrj@sehierarquia \ufrj_se_hierarquia:NTF
+\ExplSyntaxOff
+
+% --- Mesmo sobrenome e mesmo ano (4.1.1.2b, #139) ------------------------------
+% "Quando houver autores com o mesmo sobrenome e data da obra coincidindo,
+% acrescentam-se as iniciais de seus prenomes; se mesmo assim persistir a
+% coincidencia, coloca-se o prenome por extenso": (Braga, O., 1966) e
+% (Braga, Orlando, 1987). A chamada saia "(Orlando Braga, 1987)".
+%
+% Duas coisas erradas somavam. O uniquename=false do ufrj.bbx nunca valeu: o
+% authoryear-comp.cbx e carregado DEPOIS dele e liga o uniquename de novo -- por
+% isso a opcao e o formato ficam aqui, no .cbx. E o formato padrao do
+% labelname poe o prenome antes do sobrenome: o formato abaixo escreve o
+% sobrenome, a virgula e a inicial (nivel 1) ou o prenome inteiro (nivel 2).
+%
+% QUEM DECIDE O NIVEL E O ESTILO, e nao o biber. A norma so acrescenta o prenome
+% quando o ANO tambem coincide (NBR 10520:2023, 6.1.5), e a opcao do biblatex
+% que faz isso, uniquename=minyearfull, so existe desde a 3.20, de marco de
+% 2024: no TeX Live 2023, que vem no Ubuntu 24.04, ela era erro em TODO
+% documento. O minfull, que existe em todas, nao olha o ano e escrevia
+% "(Braga, Oscar, 1966)" e "(Braga, R., 1970)" onde a norma quer
+% "(Braga, O., 1966)" e "(Braga, 1970)". O calculo daqui vale igual em qualquer
+% versao:
+%
+%   * o grupo de uma obra e a sequencia de sobrenomes que a chamada mostra, mais
+%     o ano (e o "et al.", se houver), dentro da mesma refsection;
+%   * em cada posicao do grupo, se so ha um prenome, nivel 0; se ha outro com
+%     iniciais diferentes, nivel 1; se ha outro com as mesmas iniciais, nivel 2.
+%
+% O minfull continua ligado por causa da letra do ano: e por ele que o biber sabe
+% que dois Bragas de 1966 sao pessoas diferentes, e nao escreve 1966a e 1966b.
+\ExecuteBibliographyOptions{uniquename=minfull}
+\ExplSyntaxOn
+\tl_new:N \l__ufrj_hom_chave_tl
+\tl_new:N \l__ufrj_hom_grupo_tl
+\tl_new:N \l__ufrj_hom_inicial_tl
+\tl_new:N \l__ufrj_hom_prenome_tl
+\int_new:N \l__ufrj_hom_nivel_int
+\seq_new:N \g__ufrj_hom_obras_seq
+\seq_new:N \g__ufrj_hom_sobrenomes_seq
+\seq_new:N \g__ufrj_hom_prenomes_seq
+\prop_new:N \g__ufrj_hom_chave_prop
+\cs_generate_variant:Nn \prop_gput:Nnn { Nxx }
+\cs_generate_variant:Nn \prop_get:NnNT { NxNT }
+\cs_new:Npn \__ufrj_hom_obras:
+  { g__ufrj_hom_obras_ \int_use:c { c@refsection } _seq }
+% Os nomes que a chamada mostra, recolhidos sem compor nada. As listas sao
+% globais porque o biblatex percorre os nomes dentro de um grupo.
+\DeclareIndexNameFormat{ufrjhomonimo}{%
+  \nameparts{#1}
+  \seq_gput_right:Nx \g__ufrj_hom_sobrenomes_seq
+    { \exp_not:o { \namepartprefix } | \exp_not:o { \namepartfamily } }
+  \seq_gput_right:Nx \g__ufrj_hom_prenomes_seq
+    { { \exp_not:o { \namepartgiveni } } { \exp_not:o { \namepartgiven } } } }
+% Ao ler o .bbl so se guardam as chaves: ali os nomes ainda nao estao a mao. A
+% primeira chamada de cada refsection registra todas as obras dela.
+\AtDataInput
+  {
+    \seq_if_exist:cF { \__ufrj_hom_obras: } { \seq_new:c { \__ufrj_hom_obras: } }
+    \seq_gput_right:cx { \__ufrj_hom_obras: } { \thefield{entrykey} }
+  }
+\cs_new_protected:Npn \ufrj_homonimo_prepara:
+  {
+    \seq_if_exist:cT { \__ufrj_hom_obras: }
+      {
+        \seq_if_empty:cF { \__ufrj_hom_obras: }
+          {
+            \group_begin:
+              \seq_gset_eq:Nc \g__ufrj_hom_obras_seq { \__ufrj_hom_obras: }
+              \seq_gclear:c { \__ufrj_hom_obras: }
+              \seq_map_inline:Nn \g__ufrj_hom_obras_seq
+                { \entrydata{##1}{ \__ufrj_hom_registra: } }
+            \group_end:
+          }
+      }
+  }
+\cs_new_protected:Npn \__ufrj_hom_registra:
+  {
+    \seq_gclear:N \g__ufrj_hom_sobrenomes_seq
+    \seq_gclear:N \g__ufrj_hom_prenomes_seq
+    \indexnames[ufrjhomonimo]{labelname}
+    \tl_set:Nx \l__ufrj_hom_chave_tl
+      {
+        \int_use:c { c@refsection } / \thefield{labelyear} /
+        \seq_use:Nn \g__ufrj_hom_sobrenomes_seq { ; } / \ifmorenames { + } { }
+      }
+    \tl_set:Nx \l__ufrj_hom_chave_tl { \tl_to_str:N \l__ufrj_hom_chave_tl }
+    \prop_gput:Nxx \g__ufrj_hom_chave_prop
+      { \int_use:c { c@refsection } / \thefield{entrykey} }
+      { \l__ufrj_hom_chave_tl }
+    \seq_map_indexed_inline:Nn \g__ufrj_hom_prenomes_seq
+      {
+        \tl_set:Nx \l__ufrj_hom_grupo_tl
+          { g__ufrj_hom_ \l__ufrj_hom_chave_tl / ##1 _seq }
+        \seq_if_exist:cF { \l__ufrj_hom_grupo_tl }
+          { \seq_new:c { \l__ufrj_hom_grupo_tl } }
+        \seq_if_in:cnF { \l__ufrj_hom_grupo_tl } {##2}
+          { \seq_gput_right:cn { \l__ufrj_hom_grupo_tl } {##2} }
+      }
+  }
+% O nivel do nome que se esta compondo, depois do \nameparts.
+\cs_new_protected:Npn \ufrj_homonimo_nivel:
+  {
+    \int_zero:N \l__ufrj_hom_nivel_int
+    \prop_get:NxNT \g__ufrj_hom_chave_prop
+      { \int_use:c { c@refsection } / \thefield{entrykey} }
+      \l__ufrj_hom_chave_tl
+      {
+        \tl_set:Nx \l__ufrj_hom_grupo_tl
+          { g__ufrj_hom_ \l__ufrj_hom_chave_tl / \int_use:N \value{listcount} _seq }
+        \seq_if_exist:cT { \l__ufrj_hom_grupo_tl }
+          {
+            \seq_map_inline:cn { \l__ufrj_hom_grupo_tl }
+              { \__ufrj_hom_compara:nn ##1 }
+          }
+      }
+  }
+\cs_new_protected:Npn \__ufrj_hom_compara:nn #1#2
+  {
+    \tl_set:Nn \l__ufrj_hom_inicial_tl {#1}
+    \tl_set:Nn \l__ufrj_hom_prenome_tl {#2}
+    \tl_if_eq:NNF \l__ufrj_hom_prenome_tl \namepartgiven
+      {
+        \int_set:Nn \l__ufrj_hom_nivel_int
+          {
+            \int_max:nn { \l__ufrj_hom_nivel_int }
+              { \tl_if_eq:NNTF \l__ufrj_hom_inicial_tl \namepartgiveni { 2 } { 1 } }
+          }
+      }
+  }
+\cs_new_eq:NN \ufrj@homonimoprepara \ufrj_homonimo_prepara:
+\cs_new_eq:NN \ufrj@homonimonivel \ufrj_homonimo_nivel:
+\cs_new:Npn \ufrj@homonimo { \l__ufrj_hom_nivel_int }
+\ExplSyntaxOff
+\DeclareNameFormat{labelname}{%
+  \ufrj@homonimoprepara
+  \nameparts{#1}%
+  \ifdefvoid{\namepartgiven}
+    {\ufrj@sehierarquia\namepartfamily
+       {\usebibmacro{name:family}{\ufrj@entidadechamada\namepartfamily}%
+          {\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
+       {\usebibmacro{name:family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}}%
+    {\usebibmacro{name:family}{\namepartfamily}{\namepartgiven}{\namepartprefix}{\namepartsuffix}}%
+  \ufrj@homonimonivel
+  \ifcase\ufrj@homonimo\relax
+  \or
+    \addcomma\space\namepartgiveni
+  \or
+    \addcomma\space\namepartgiven
+  \fi
+  \usebibmacro{name:andothers}}
+
+% --- apud: citation of a citation (ABNT NBR 6023 §4.1.2.2 / NBR 10520) ---------
+% ABNT lists only the work actually CONSULTED. So only the consulted work (#4, a
+% .bib key) is cited and enters the reference list; the ORIGINAL work (#2 author,
+% #3 year) was not consulted and is given as plain text -- it is never a cite key,
+% so it is never added to the bibliography.
+%   \citetapud[<page>]{<orig author>}{<orig year>}{<consulted key>}
+%     -> Orig Author (year) apud Consulted (yr[, page])        [narrative]
+%   \citepapud[<page>]{<orig author>}{<orig year>}{<consulted key>}
+%     -> (Orig Author, year apud CONSULTED, yr[, page])        [parenthetical]
+% #1 = optional postnote (page/loc) on the consulted work; "apud" is latin -> italic.
+\DeclareRobustCommand{\citetapud}[4][]{%
+  #2\space(#3)\space\mkbibemph{apud}\space\textcite[#1]{#4}}
+\DeclareRobustCommand{\citepapud}[4][]{%
+  \mkbibparens{#2\addcomma\space#3\space\mkbibemph{apud}\space
+    \citeauthor{#4}\addcomma\space\citeyear{#4}%
+    \ifblank{#1}{}{\addcomma\space\mkpageprefix[pagination]{#1}}}}
+%</cbx>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{ufrj-numeric.bbx}}
+%    \begin{coppebibcode}
+%<*numbbx>
+\ProvidesFile{ufrj-numeric.bbx}[2026/12/16 v5.1 CoppeTeX ABNT numeric bibliography]
+% Numeric reference list for the ABNT numeric system (NBR 10520). It reuses the
+% full ufrj ABNT style (drivers, CAPS surnames, bold titles, "In:", p./f.,
+% the PT->EN source map and the language mappings) and only adds the [n] list
+% label and the numeric sorting on top.
+\RequireBibliographyStyle{ufrj}
+
+% ABNT numeric system lists references in the order they are first cited
+% (NBR 10520), i.e. unsorted. Override with sorting=nty for an alphabetical
+% numbered list. 'labelnumber' generates the [n] field.
+\ExecuteBibliographyOptions{labelnumber,sorting=none}
+
+% O numero da lista SEM colchetes (#140). A 4.1.1.1.1 da ao numero duas
+% formas, entre parenteses ou sobrescrito, e nenhuma delas e colchete; a lista
+% repete o numero da chamada, e a 4.4.2 a numera na ordem de citacao.
+\DeclareFieldFormat{labelnumberwidth}{#1}
+\DeclareFieldFormat{shorthandwidth}{#1}
+
+% Reference list driven by the [n] label (copied from biblatex's numeric.bbx),
+% keeping the ABNT blank line between entries via \bibitemsep set in ufrj.bbx.
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{%
+        \printfield{labelprefix}%
+        \printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}}%
+      \renewcommand*{\makelabel}[1]{\hss##1}}
+  {\endlist}
+  {\item}
+
+%</numbbx>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{ufrj-numeric.cbx}}
+%    \begin{coppebibcode}
+%<*numcbx>
+\ProvidesFile{ufrj-numeric.cbx}[2026/12/16 v5.1 CoppeTeX ABNT numeric citations]
+% Numeric citation system (ABNT NBR 10520): in-text references are numbers in
+% PARENTHESES (1), compressed and sorted within a single cite group -- see the
+% definitions below, which replace numeric-comp's brackets (#140). This is the
+% opt-in alternative to the author-date default (ufrj.cbx); it pairs with
+% bibstyle=ufrj-numeric. With the biblatex natbib option, \citep -> [1] and
+% \citet -> Author [1].
+\RequireCitationStyle{numeric-comp}
+% Entre PARENTESES, e nao entre colchetes (#140). A 4.1.1.1.1: a indicacao
+% numerica pode ser "entre parenteses (alinhadas ao texto)" ou "um pouco acima
+% do texto (sobrescrito)" -- "(15)" --, e o numero da pagina vem depois, com
+% virgula: "(1, p. 30)". O numeric-comp usa colchetes. As definicoes abaixo sao
+% as dele, com \mkbibparens no lugar de \mkbibbrackets; a forma sobrescrita e o
+% \supercite, que o numeric-comp ja da. No \textcite, os parenteses entram pelo
+% \bibopenparen e o \bibcloseparen nas duas macros que abrem e fecham o grupo.
+\DeclareCiteCommand{\cite}[\mkbibparens]
+  {\usebibmacro{cite:init}%
+   \usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite:comp}}
+  {}
+  {\usebibmacro{cite:dump}%
+   \usebibmacro{postnote}}
+\DeclareCiteCommand{\parencite}[\mkbibparens]
+  {\usebibmacro{cite:init}%
+   \usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite:comp}}
+  {}
+  {\usebibmacro{cite:dump}%
+   \usebibmacro{postnote}}
+\DeclareCiteCommand{\smartcite}[\iffootnote\mkbibparens\mkbibfootnote]
+  {\usebibmacro{cite:init}%
+   \usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{cite:comp}}
+  {}
+  {\usebibmacro{cite:dump}%
+   \usebibmacro{postnote}}
+\renewbibmacro*{textcite}{%
+  \iffieldequals{namehash}{\cbx@lasthash}
+    {\usebibmacro{cite:comp}}
+    {\usebibmacro{cite:dump}%
+     \ifbool{cbx:parens}
+       {\printtext{\bibcloseparen}\global\boolfalse{cbx:parens}}
+       {}%
+     \iffirstcitekey
+       {}
+       {\setunit{\textcitedelim}}%
+     \usebibmacro{cite:init}%
+     \ifnameundef{labelname}
+       {\printfield[citetitle]{labeltitle}}
+       {\printnames{labelname}}%
+     \setunit*{\printdelim{namelabeldelim}}%
+     \printtext{\bibopenparen}\global\booltrue{cbx:parens}%
+     \ifnumequal{\value{citecount}}{1}
+       {\usebibmacro{prenote}}
+       {}%
+     \usebibmacro{cite:comp}%
+     \stepcounter{textcitecount}%
+     \savefield{namehash}{\cbx@lasthash}}}
+\DeclareCiteCommand{\cbx@textcite}
+  {\usebibmacro{cite:init}}
+  {\usebibmacro{citeindex}%
+   \usebibmacro{textcite}}
+  {}
+  {\usebibmacro{cite:dump}%
+   \usebibmacro{postnote}%
+   \ifbool{cbx:parens}
+     {\bibcloseparen\global\boolfalse{cbx:parens}}
+     {}}
+%</numcbx>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{brazilian-ufrj.lbx}}
+%    \begin{coppebibcode}
+%<*lbxbr>
+\ProvidesFile{brazilian-ufrj.lbx}[2026/12/16 v5.1 CoppeTeX brazilian strings]
+\InheritBibliographyExtras{brazilian}
+\NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
+  ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
+  ufrjrelator,ufrjrelatora,ufrjjudged}
+\DeclareBibliographyStrings{%
+  inherit       = {brazilian},
+  ufrjtranslationof = {{Tradução de}{Tradução de}},
+  bytranslator  = {{Tradução de}{Tradução de}},
+% A 4.3.4 e a 4.3.6.1 abreviam sempre: "3. ed.", "5 v."; e a 4.2.1.3, "cap. 1".
+  chapter       = {{cap\adddot}{cap\adddot}},
+  edition       = {{ed\adddot}{ed\adddot}},
+  volumes       = {{v\adddot}{v\adddot}},
+  andothers     = {{\mkbibemph{et al\adddot}}{\mkbibemph{et al\adddot}}},
+  availablefrom = {{Disponível em}{Disponível em}},
+  ufrjmscdeg   = {{Mestrado}{Mestrado}},
+  ufrjdscdeg   = {{Doutorado}{Doutorado}},
+  ufrjphddeg   = {{Doutorado}{Doutorado}},
+  ufrjtccdeg   = {{Graduação}{Graduação}},
+  ufrjfiling   = {{Depósito}{Depósito}},
+  ufrjgrant    = {{Concessão}{Concessão}},
+  ufrjattorney = {{Procurador}{Procurador}},
+  ufrjrelator  = {{Relator}{Relator}},
+  ufrjrelatora = {{Relatora}{Relatora}},
+  ufrjjudged   = {{julgado em}{julgado em}},
+  urlseen       = {{Acesso em}{Acesso em}},
+% A 4.3 abrevia os meses nas tres primeiras letras seguidas de ponto -- menos
+% maio, que se escreve por extenso. O biblatex-brazilian abrevia "mai.".
+  may           = {{maio}{maio}},
+  in            = {{In}{In}},
+  editor        = {{organizador}{org\adddot}},
+  editors       = {{organizadores}{org\adddot}},
+  depositor     = {{Depositante}{Depositante}},
+  ufrjscale    = {{Escala}{Escala}},
+  mscdiss       = {{Dissertação}{Dissertação}},
+  mathesis      = {{Dissertação}{Dissertação}},
+  dscthesis     = {{Tese}{Tese}},
+  phdthesis     = {{Tese}{Tese}},
+  tcc           = {{Trabalho de Conclusão de Curso}{Trabalho de Conclusão de Curso}},
+}
+%</lbxbr>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{english-ufrj.lbx}}
+%    \begin{coppebibcode}
+%<*lbxen>
+\ProvidesFile{english-ufrj.lbx}[2026/12/16 v5.1 CoppeTeX english strings]
+\InheritBibliographyExtras{english}
+\NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
+  ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
+  ufrjrelator,ufrjrelatora,ufrjjudged}
+\DeclareBibliographyStrings{%
+  inherit       = {english},
+  ufrjtranslationof = {{Translation of}{Translation of}},
+  andothers     = {{\mkbibemph{et al\adddot}}{\mkbibemph{et al\adddot}}},
+  availablefrom = {{Available from}{Available from}},
+  ufrjmscdeg   = {{M\adddot Sc\adddot}{M\adddot Sc\adddot}},
+  ufrjdscdeg   = {{D\adddot Sc\adddot}{D\adddot Sc\adddot}},
+  ufrjphddeg   = {{Ph\adddot D\adddot}{Ph\adddot D\adddot}},
+  ufrjtccdeg   = {{B\adddot Sc\adddot}{B\adddot Sc\adddot}},
+  ufrjfiling   = {{Filed}{Filed}},
+  ufrjgrant    = {{Granted}{Granted}},
+  ufrjattorney = {{Attorney}{Attorney}},
+  ufrjrelator  = {{Rapporteur}{Rapporteur}},
+  ufrjrelatora = {{Rapporteur}{Rapporteur}},
+  ufrjjudged   = {{judged on}{judged on}},
+  urlseen       = {{Access on}{Access on}},
+  in            = {{In}{In}},
+  editor        = {{editor}{ed\adddot}},
+  editors       = {{editors}{ed\adddot}},
+  depositor     = {{Depositor}{Depositor}},
+  ufrjscale    = {{Scale}{Scale}},
+  mscdiss       = {{M\adddot Sc\adddot\ Dissertation}{M\adddot Sc\adddot\ Diss\adddot}},
+  mathesis      = {{M\adddot Sc\adddot\ Dissertation}{M\adddot Sc\adddot\ Diss\adddot}},
+  dscthesis     = {{D\adddot Sc\adddot\ Thesis}{D\adddot Sc\adddot\ Thesis}},
+  phdthesis     = {{Ph\adddot D\adddot\ Thesis}{Ph\adddot D\adddot\ Thesis}},
+  tcc           = {{Undergraduate Thesis}{Undergraduate Thesis}},
+}
+%</lbxen>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{spanish-ufrj.lbx}}
+%    \begin{coppebibcode}
+%<*lbxes>
+\ProvidesFile{spanish-ufrj.lbx}[2026/12/16 v5.1 CoppeTeX spanish strings]
+\InheritBibliographyExtras{spanish}
+\NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
+  ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
+  ufrjrelator,ufrjrelatora,ufrjjudged}
+\DeclareBibliographyStrings{%
+  inherit       = {spanish},
+  ufrjtranslationof = {{Traducción de}{Traducción de}},
+  andothers     = {{\mkbibemph{et al\adddot}}{\mkbibemph{et al\adddot}}},
+  availablefrom = {{Disponible en}{Disponible en}},
+  ufrjmscdeg   = {{Maestría}{Maestría}},
+  ufrjdscdeg   = {{Doctorado}{Doctorado}},
+  ufrjphddeg   = {{Doctorado}{Doctorado}},
+  ufrjtccdeg   = {{Grado}{Grado}},
+  ufrjfiling   = {{Depósito}{Depósito}},
+  ufrjgrant    = {{Concesión}{Concesión}},
+  ufrjattorney = {{Apoderado}{Apoderado}},
+  ufrjrelator  = {{Relator}{Relator}},
+  ufrjrelatora = {{Relatora}{Relatora}},
+  ufrjjudged   = {{juzgado el}{juzgado el}},
+  urlseen       = {{Consultado el}{Consultado el}},
+  in            = {{En}{En}},
+  editor        = {{editor}{ed\adddot}},
+  editors       = {{editores}{ed\adddot}},
+  depositor     = {{Solicitante}{Solicitante}},
+  ufrjscale    = {{Escala}{Escala}},
+  mscdiss       = {{Tesis de Maestría}{Tesis de Maestría}},
+  mathesis      = {{Tesis de Maestría}{Tesis de Maestría}},
+  dscthesis     = {{Tesis Doctoral}{Tesis Doctoral}},
+  phdthesis     = {{Tesis Doctoral}{Tesis Doctoral}},
+  tcc           = {{Trabajo de Fin de Carrera}{Trabajo de Fin de Carrera}},
+}
+%</lbxes>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{french-ufrj.lbx}}
+%    \begin{coppebibcode}
+%<*lbxfr>
+\ProvidesFile{french-ufrj.lbx}[2026/12/16 v5.1 CoppeTeX french strings]
+\InheritBibliographyExtras{french}
+\NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
+  ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
+  ufrjrelator,ufrjrelatora,ufrjjudged}
+\DeclareBibliographyStrings{%
+  inherit       = {french},
+  ufrjtranslationof = {{Traduction de}{Traduction de}},
+  andothers     = {{\mkbibemph{et al\adddot}}{\mkbibemph{et al\adddot}}},
+  availablefrom = {{Disponible à}{Disponible à}},
+  ufrjmscdeg   = {{Master}{Master}},
+  ufrjdscdeg   = {{Doctorat}{Doctorat}},
+  ufrjphddeg   = {{Doctorat}{Doctorat}},
+  ufrjtccdeg   = {{Licence}{Licence}},
+  ufrjfiling   = {{Dépôt}{Dépôt}},
+  ufrjgrant    = {{Délivrance}{Délivrance}},
+  ufrjattorney = {{Mandataire}{Mandataire}},
+  ufrjrelator  = {{Rapporteur}{Rapporteur}},
+  ufrjrelatora = {{Rapporteure}{Rapporteure}},
+  ufrjjudged   = {{jugé le}{jugé le}},
+  urlseen       = {{Consulté le}{Consulté le}},
+  in            = {{Dans}{Dans}},
+  editor        = {{éditeur}{éd\adddot}},
+  editors       = {{éditeurs}{éd\adddot}},
+  depositor     = {{Déposant}{Déposant}},
+  ufrjscale    = {{Échelle}{Échelle}},
+  mscdiss       = {{Mémoire de Master}{Mémoire de Master}},
+  mathesis      = {{Mémoire de Master}{Mémoire de Master}},
+  dscthesis     = {{Thèse de Doctorat}{Thèse de Doctorat}},
+  phdthesis     = {{Thèse de Doctorat}{Thèse de Doctorat}},
+  tcc           = {{Mémoire de fin d'études}{Mémoire de fin d'études}},
+}
+%</lbxfr>
+%    \end{coppebibcode}
+%
+% \subsection{\texttt{italian-ufrj.lbx}}
+%    \begin{coppebibcode}
+%<*lbxit>
+\ProvidesFile{italian-ufrj.lbx}[2026/12/16 v5.1 CoppeTeX italian strings]
+\InheritBibliographyExtras{italian}
+\NewBibliographyString{availablefrom,ufrjtranslationof,mscdiss,dscthesis,tcc,depositor,ufrjscale,
+  ufrjmscdeg,ufrjdscdeg,ufrjphddeg,ufrjtccdeg,ufrjfiling,ufrjgrant,ufrjattorney,
+  ufrjrelator,ufrjrelatora,ufrjjudged}
+\DeclareBibliographyStrings{%
+  inherit       = {italian},
+  ufrjtranslationof = {{Traduzione di}{Traduzione di}},
+  andothers     = {{\mkbibemph{et al\adddot}}{\mkbibemph{et al\adddot}}},
+  availablefrom = {{Disponibile da}{Disponibile da}},
+  ufrjattorney = {{Mandatario}{Mandatario}},
+  ufrjrelator  = {{Relatore}{Relatore}},
+  ufrjrelatora = {{Relatrice}{Relatrice}},
+  ufrjjudged   = {{giudicato il}{giudicato il}},
+  urlseen       = {{Consultato il}{Consultato il}},
+  in            = {{In}{In}},
+  editor        = {{curatore}{cur\adddot}},
+  editors       = {{curatori}{cur\adddot}},
+  depositor     = {{Depositante}{Depositante}},
+  ufrjscale    = {{Scala}{Scala}},
+  mscdiss       = {{Tesi di Laurea Magistrale}{Tesi di Laurea Magistrale}},
+  mathesis      = {{Tesi di Laurea Magistrale}{Tesi di Laurea Magistrale}},
+  dscthesis     = {{Tesi di Dottorato}{Tesi di Dottorato}},
+  phdthesis     = {{Tesi di Dottorato}{Tesi di Dottorato}},
+  tcc           = {{Tesi di Laurea Triennale}{Tesi di Laurea Triennale}},
+}
+%</lbxit>
+%    \end{coppebibcode}
+%
+% \iffalse
+%<*examplebib>
+@Comment{ Gerado de ufrj.dtx pelo docstrip: edite o .dtx, e nao este arquivo.
+  Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
+  Geraldo Xexeo e Eduardo Mangeli. Distribuido sob a GNU General Public
+  License, versao 3 (veja o COPYING.txt). Os comentarios desta base sao
+  entradas Comment, e nao linhas comecadas por um sinal de porcentagem:
+  gerenciadores de referencias como o JabRef nao o entendem como comentario. }
+
+@Comment{ exemplo.bib -- a base dos exemplos (coppe-min-exemplo.tex, coppe-max-exemplo.tex e
+  os exemplos por idioma). Primeira parte: entradas de demonstracao. Segunda
+  parte, mais abaixo: uma entrada de cada categoria da secao 4.2 do Manual.
+  Todas usam os nomes de tipo e campo em ingles, os do biblatex. }
+
+@BOOK{book-example,
+   author = "R. Abraham and J. E. Marsden and T. Ratiu",
+   title = "Manifolds, Tensor Analysis, and Applications",
+   edition = "2",
+   address = "New York",
+   publisher = "Springer-Verlag",
+   year = "1988",
+}
+
+@ARTICLE{article-example,
+   author = "D. Iesan",
+   title = {Existence Theorems in the Theory of Mixtures},
+   journal = {Journal of Elasticity},
+   volume = {42},
+   number = {2},
+   pages = {145--163},
+   month = feb,
+   year = 1996,
+}
+
+@TECHREPORT{techreport-exampleIn,
+  author = "D. A. Garret",
+  title = "The Microscopic Detection of Corrosion in Aluminum Aircraft Structures with Thermal Neutron Beams and Film Imaging Methods",
+  type = "In: Report",
+  number = "NBSIR 78-1434",
+  institution = "National Bureau of Standards",
+  address = "Washington, D.C.",
+  year = "1977",
+}
+
+@TECHREPORT{techreport-example,
+   author = "L. Maestrello",
+   title = "Two-Point Correlations of Sound Pressure in the Far Field of a Jet: Experiment",
+   type = "{NASA}",
+   number = "{TM}~{X}-72835",
+   year = 1976,
+}
+
+@INPROCEEDINGS{inproceedings-example,
+   author = "M. E. Gurtin",
+   title = "On the nonlinear theory of elasticity",
+   booktitle = "Proceedings of the International Symposium on Continuum Mechanics and Partial Differential Equations: Contemporary Developments in Continuum Mechanics and Partial Differential Equations",
+   pages = "237-253",
+   address = "Rio de Janeiro",
+   month = aug,
+   year = 1977,
+}
+
+
+@INCOLLECTION{incollection-example,
+   author = "S. C. Cowin",
+   title = "Adaptive Anisotropy: An Example in Living Bone",
+   booktitle = "Non-Classical Continuum Mechanics",
+   series = "London Mathematical Society Lecture Note Series",
+   volume = "122",
+   publisher = "Cambridge University Press",
+   pages = "174--186",
+   year = 1987,
+}
+
+@INBOOK{inbook-example,
+   author = "D. K. Edwards",
+   title = "Thermal Radiation Measurements",
+   address = "New York, USA",
+   booktitle = "Measurements in Heat Transfer",
+   publisher = "Hemisphere Publishing Corporation",
+   editor = "E. R. G. Eckert and R. J. Goldstein",
+   edition = 2,
+   year = "1976",
+   chapter = "10",
+}
+
+@MASTERSTHESIS{mastersthesis-example,
+   author = "A. Tuntomo",
+   title = "Transport Phenomena in a Small Particle with Internal Radiant Absorption",
+   school = "University of California at Berkeley",
+   type = "{Ph.D.} dissertation",
+   address = "Berkeley, California, USA",
+   year = 1990,
+}
+
+@thesis{phdthesis-example,
+   author = "Paes~Junior, H. R.",
+   title = "Influência da Espessura da Camada Intrínseca e Energia do Foton na Degradação de Células Solares de Silício Amorfo Hidrogenado",
+   school = "COPPE/UFRJ",
+   address = "Rio de Janeiro, RJ, Brasil",
+   type = "Tese de {D.Sc.}",
+   course = "Engenharia Metalúrgica e de Materiais",
+   year = 1994,
+}
+
+@videogame{videogame-example,
+   author = "Meier, Sid",
+   title = "Sid Meier's Civilization VI",
+   artist = "Firaxis Games",
+   platform = "PC",
+   publisher = "2K Games",
+   version = "1.0",
+   year = 2016,
+}
+
+@movie{filme-example,
+   title = "Cidade de Deus",
+   director = "Meirelles, Fernando and Lúnd, Kátia",
+   producer = "O2 Filmes",
+   publisher = "Globo Filmes",
+   location = "Rio de Janeiro",
+   year = 2002,
+}
+
+@Comment{ Exotic ABNT types (NBR 6023 4.2.5-4.2.12), via the Portuguese synonyms. }
+
+@patent{patente-example,
+   author = "Silva, J. A.",
+   title = "Dispositivo de medição de fluxo térmico",
+   number = "BR 10 2020 012345 6",
+   type = "Patente de Invento",
+   holder = "{Universidade Federal do Rio de Janeiro}",
+   year = 2021,
+}
+
+@legislation{legislacao-example,
+   author = "{Brasil}",
+   title = "Lei n. 9.610, de 19 de fevereiro de 1998: altera, atualiza e consolida a legislação sobre direitos autorais",
+   type = "Lei Federal",
+   location = "Brasília, DF",
+   year = 1998,
+}
+
+@map{mapa-example,
+   author = "{Instituto Brasileiro de Geografia e Estatística}",
+   title = "Mapa político do Brasil",
+   scale = "1:5.000.000",
+   location = "Rio de Janeiro",
+   publisher = "IBGE",
+   year = 2016,
+}
+
+@music{partitura-example,
+   author = "Villa-Lobos, Heitor",
+   title = "Bachianas Brasileiras n. 5",
+   location = "Rio de Janeiro",
+   publisher = "Academia Brasileira de Música",
+   year = 1945,
+   addendum = "1 partitura",
+}
+
+@Comment{ Obra sem autor: entra pelo titulo (1a palavra em CAIXA ALTA, ABNT 4.2). }
+@book{semautor-example,
+   title = "Diagnóstico do setor editorial brasileiro",
+   location = "São Paulo",
+   publisher = "Câmara Brasileira do Livro",
+   year = 2019,
+}
+
+@Comment{ Artigo/materia de jornal com caderno/secao (NBR 6023 4.2.3.6): a data
+  precede o caderno e a pagina vem por ultimo. O exemplo e a m-4236, do
+  gabarito do Manual, mais abaixo. }
+
+@Comment{ Artigo de jornal sem caderno/secao: a paginacao precede a data. }
+@article{jornal-example,
+   author = "L. N. P. Leal",
+   title = "MP fiscaliza com autonomia total",
+   journaltitle = "Jornal do Brasil",
+   location = "Rio de Janeiro",
+   pages = "3",
+   date = "1999-04-25",
+  entrysubtype = {newspaper},
+}
+
+@Comment{ Jurisprudencia / decisao judicial (NBR 6023 4.2.6.2): jurisdicao +
+  orgao (autor, escrito como se escreve: a classe poe a jurisdicao em caixa
+  alta na lista), titulo da decisao, Relator, local e data. }
+@jurisdiction{jurisprudencia-example,
+   author = "{Brasil. Supremo Tribunal Federal}",
+   title = "Habeas Corpus 12.345",
+   relator = "Min. Fulano de Tal",
+   location = "Brasília, DF",
+   date = "2020-03-10",
+}
+
+@Comment{ Obra sem autor iniciada por artigo: o artigo e a 1a palavra
+  significativa ficam em CAIXA ALTA (ABNT 4.2) -- AS NORMAS de... }
+@book{semautorart-example,
+   title = "As normas de documentação acadêmica",
+   location = "Rio de Janeiro",
+   publisher = "ABNT",
+   year = 2021,
+}
+
+@manual{manualbib,
+   editor = "Sousa, Amanda Moura de and Oliveira, Lidia da Costa and Arias, Luiza Coutinho",
+   title = "Manual para elaboração e normalização de trabalhos acadêmicos",
+   edition = "9. ed. rev.",
+   publisher = "UFRJ/SiBI",
+   location = "Rio de Janeiro",
+   date = 2026,
+   pagetotal = 121,
+   url = "https://drive.google.com/file/d/1IfNy51_qMf8cXEabOlm1U6zMXcH10FWL/view",
+   urldate = "2026-05-30",
+}
+%</examplebib>
+
+%<*tiposbib>
+@Comment{ Segunda parte: um exemplo de CADA categoria de referencia da secao 4.2
+  do Manual UFRJ/SiBI, 9.a ed. rev. (2026), com os dados dos exemplos do
+  proprio Manual. O comentario Manual, logo antes de cada entrada, e a
+  referencia COMO O MANUAL A IMPRIME, errata e tudo, e e o gabarito contra o
+  qual o tools/conferir-referencias.py compara a saida da classe. Onde a classe
+  diverge dele, o comentario Divergencia aceita diz por que, e o comentario
+  Classe traz a referencia como a classe tem de compo-la: e contra ela que a
+  entrada e conferida, e o que ele nao aceita continua sendo divergencia.
+
+  As entradas usam os nomes de tipo e campo em INGLES. A classe aceita tambem
+  os sinonimos em PORTUGUES (@livro, autor, titulo, editora, local, ano,
+  curso...; a tabela esta no manual da classe), mas PREFIRA A INGLESA: e a do
+  biblatex, e a que os gerenciadores de referencia exportam, e a que outra
+  pessoa reconhece. Os sinonimos existem para quem chega de uma base antiga.
+
+  Dissertacao e tese levam o grau em type (mscdiss, dscthesis) e o curso em
+  course: e dai que sai "Dissertacao (Mestrado em <course>)". }
+
+@comment{Manual: CASTRO, C. M. A prática da pesquisa. São Paulo: Mc Graw-Hill do Brasil, 1978. 156 p.}
+@book{m-4211,
+  author      = "Castro, C. M.",
+  title       = "A prática da pesquisa",
+  location    = "São Paulo",
+  publisher   = "Mc Graw-Hill do Brasil",
+  year        = 1978,
+  pagetotal   = "156",
+}
+
+@comment{Manual: BAUMAN, Zygmunt. Vida líquida . 2. ed. rev. Rio de Janeiro: Zahar, 2009. Disponível
+  em: https://lectio.proxy.ufrj.br/dashboard/midia/detalhe/1571. Acesso em 28 ago. 2023.}
+@comment{Divergencia aceita: errata do Manual: "Acesso em 28 ago. 2023", sem os dois-pontos. O texto da 4.2.1.2
+  pede a data de acesso "precedida da expressão Acesso em:", e é assim em todos os
+  outros exemplos.}
+@comment{Classe: BAUMAN, Zygmunt. Vida líquida. 2. ed. rev. Rio de Janeiro: Zahar, 2009. Disponível em:
+  https://lectio.proxy.ufrj.br/dashboard/midia/detalhe/1571. Acesso em: 28 ago. 2023.}
+@book{m-4212,
+  author      = "Bauman, Zygmunt",
+  title     = "Vida líquida",
+  edition     = "2. ed. rev.",
+  location      = "Rio de Janeiro",
+  publisher    = "Zahar",
+  year        = 2009,
+  url        = "https://lectio.proxy.ufrj.br/dashboard/midia/detalhe/1571",
+  urldate = "2023-08-28",
+}
+
+@comment{Manual: ROMANO, Giovanni. Imagens da juventude na era moderna. In: LEVI, G; SCHIMIDT, J.
+  (org.). História dos jovens 2. São Paulo: Companhia das Letras, 1996. p. 7-16.}
+@comment{Divergencia aceita: errata do Manual: "LEVI, G;" sai sem o ponto da abreviatura do prenome. A 4.3.2
+  abrevia o prenome com ponto, e a classe imprime "LEVI, G.;".}
+@comment{Classe: ROMANO, Giovanni. Imagens da juventude na era moderna. In: LEVI, G.; SCHIMIDT, J.
+  (org.). História dos jovens 2. São Paulo: Companhia das Letras, 1996. p. 7-16.}
+@incollection{m-4213,
+  author      = "Romano, Giovanni",
+  title       = "Imagens da juventude na era moderna",
+  editor      = "Levi, G. and Schimidt, J.",
+  booktitle   = "História dos jovens 2",
+  location    = "São Paulo",
+  publisher   = "Companhia das Letras",
+  year        = 1996,
+  pages       = "7--16",
+}
+
+@comment{Manual: PILLA, Luiz. [Correspondência]. Destinatário: Moysés Valinho. Porto
+  Alegre, 6 jun. 1979. 1 cartão pessoal.}
+@letter{m-422,
+  author    = "Pilla, Luiz",
+  title   = "[Correspondência]",
+  note     = "Destinatário: Moysés Valinho",
+  location    = "Porto Alegre",
+  date     = "1979-06-06",
+  addendum = "1 cartão pessoal",
+}
+
+@comment{Manual: LISPECTOR, Clarice. [Carta enviada para sua irmã]. Destinatário: Tânia Lispector.
+  Belém, 8 jul. 1944. 1 carta. Disponível em:
+  https://site.claricelispector.ims.com.br/acervo/cartas/067388-2/. Acesso em: 4. ago.
+  2023.}
+@comment{Divergencia aceita: errata do Manual: "4. ago. 2023", com ponto depois do dia. A data sai como dia, mês
+  abreviado e ano, sem ponto no dia, na própria referência ("8 jul. 1944") e em todos os
+  outros exemplos.}
+@comment{Classe: LISPECTOR, Clarice. [Carta enviada para sua irmã]. Destinatário: Tânia Lispector.
+  Belém, 8 jul. 1944. 1 carta. Disponível em:
+  https://site.claricelispector.ims.com.br/acervo/cartas/067388-2/. Acesso em: 4 ago.
+  2023.}
+@letter{m-4221,
+  author      = "Lispector, Clarice",
+  title       = "[Carta enviada para sua irmã]",
+  note        = "Destinatário: Tânia Lispector",
+  location    = "Belém",
+  date        = "1944-07-08",
+  addendum    = "1 carta",
+  url         = "https://site.claricelispector.ims.com.br/acervo/cartas/067388-2/",
+  urldate     = "2023-08-04",
+}
+
+@comment{Manual: SÃO PAULO MEDICAL JOURNAL. São Paulo: Associação Paulista de Medicina, 1941- .}
+@periodical{m-4231,
+  title  = "São Paulo Medical Journal",
+  location   = "São Paulo",
+  publisher = "Associação Paulista de Medicina",
+  date    = "1941/",
+}
+
+@comment{Manual: REVISTA BRASILEIRA DE NEUROLOGIA. Rio de Janeiro: Universidade Federal do
+  Rio de Janeiro, Instituto de Neurologia Deolindo Couto, v. 39, n. 2, abr./jun. 2003.}
+@periodical{m-4233,
+  title       = "Revista Brasileira de Neurologia",
+  location    = "Rio de Janeiro",
+  publisher   = "Universidade Federal do Rio de Janeiro, Instituto de Neurologia Deolindo Couto",
+  volume      = "39",
+  number      = "2",
+  date        = "2003-04/2003-06",
+}
+
+@comment{Manual: ARAÚJO, Vânia Maria Rodrigues Hermes de. Informação: instrumento de
+  dominação e de submissão. Ciência da Informação, Brasília, DF, v. 20,
+  n. 1, p. 37-44, jan./jun. 1991.}
+@article{m-4234,
+  author     = "Araújo, Vânia Maria Rodrigues Hermes de",
+  title    = "Informação: instrumento de dominação e de submissão",
+  journaltitle = "Ciência da Informação",
+  location     = "Brasília, DF",
+  volume    = "20",
+  number    = "1",
+  pages   = "37--44",
+  date      = "1991-01/1991-06",
+}
+
+@comment{Manual: LIEVENS, A.; MOENAERT, R. K. Project team communication in financial service
+  innovation. J. Manag. Stud., Oxford, v. 37, n. 5, Jul. 2000. Disponível em:
+  https://onlinelibrary.wiley.com/doi/10.1111/1467-6486.00201. Acesso em: 25 ago. 2023.}
+@comment{Divergencia aceita: o exemplo grafa "Jul. 2000". O texto da 4.3.5.5.1 manda abreviar o mês "no idioma
+  original da publicação, de acordo com o Anexo A da NBR 6023", e não abreviar mês de
+  quatro letras ou menos: o periódico é inglês (langid english), e o Anexo A escreve
+  "July" por extenso. Vale o texto (#146).}
+@comment{Classe: LIEVENS, A.; MOENAERT, R. K. Project team communication in financial service
+  innovation. J. Manag. Stud., Oxford, v. 37, n. 5, July 2000. Disponível em:
+  https://onlinelibrary.wiley.com/doi/10.1111/1467-6486.00201. Acesso em: 25 ago. 2023.}
+@article{m-4235,
+  author      = "Lievens, A. and Moenaert, R. K.",
+  title       = "Project team communication in financial service innovation",
+  journaltitle= "J. Manag. Stud.",
+  location    = "Oxford",
+  volume      = "37",
+  number      = "5",
+  date        = "2000-07",
+  url         = "https://onlinelibrary.wiley.com/doi/10.1111/1467-6486.00201",
+  urldate     = "2023-08-25",
+  langid      = "english",
+}
+
+@comment{Manual: BYRNE, J. A explosão de cursos para executivos nos EUA. Gazeta Mercantil,
+  São Paulo, 4 fev. 1992. Administração e Serviços, p. 28.}
+@article{m-4236,
+  author   = "Byrne, J.",
+  title  = "A explosão de cursos para executivos nos EUA",
+  journaltitle  = "Gazeta Mercantil",
+  location   = "São Paulo",
+  date    = "1992-02-04",
+  newspapersection = "Administração e Serviços",
+  pages = "28",
+  entrysubtype = {newspaper},
+}
+
+@comment{Manual: LEITÃO, M. Supremo pode formar maioria hoje contra o marco temporal.
+  O Globo, Rio de Janeiro, 30 ago. 2023. Disponível em: https://oglobo.globo.com/blogs/miriam-leitao/post/2023/08/supremo-pode-formar-maioria-hoje-contra-o-marco-temporal.ghtml. Acesso em: 30 ago. 2023.}
+@article{m-4237,
+  author      = "Leitão, M.",
+  title       = "Supremo pode formar maioria hoje contra o marco temporal",
+  journaltitle= "O Globo",
+  location    = "Rio de Janeiro",
+  date        = "2023-08-30",
+  url         = "https://oglobo.globo.com/blogs/miriam-leitao/post/2023/08/supremo-pode-formar-maioria-hoje-contra-o-marco-temporal.ghtml",
+  urldate     = "2023-08-30",
+}
+
+@comment{Manual: FOTO de raios no Cristo é finalista em concurso de imagens de fenômenos
+  meteorológicos. G1, Rio de Janeiro, 24 out. 2023. Disponível em:
+  https://g1.globo.com/meio-ambiente/noticia/2023/08/24/concurso-elege-a-melhor-foto-de-fenomenos-meteorologicos-clique-de-raios-no-cristo-redentor-concorre.ghtml.
+  Acesso em: 26 ago. 2023.}
+@article{m-4238,
+  title     = "Foto de raios no Cristo é finalista em concurso de imagens de fenômenos meteorológicos",
+  journaltitle     = "G1",
+  location      = "Rio de Janeiro",
+  date       = "2023-10-24",
+  url        = "https://g1.globo.com/meio-ambiente/noticia/2023/08/24/concurso-elege-a-melhor-foto-de-fenomenos-meteorologicos-clique-de-raios-no-cristo-redentor-concorre.ghtml",
+  urldate = "2023-08-26",
+  entrysubtype = {newspaper},
+}
+
+@comment{Manual: ENCONTRO ANUAL DA ANPAD, 14., 1982, Florianópolis. Anais [...]. Belo
+  Horizonte: ANPAD, 1990. 9 v.}
+@proceedings{m-4241,
+  eventtitle  = "Encontro Anual da ANPAD",
+  number      = "14",
+  eventdate   = "1982",
+  venue       = "Florianópolis",
+  title       = "Anais [...]",
+  location    = "Belo Horizonte",
+  publisher   = "ANPAD",
+  year        = 1990,
+  addendum    = "9 v.",
+}
+
+@comment{Manual: CONGRESSO BRASILEIRO DE BIBLIOTECONOMIA E DOCUMENTAÇÃO, 19., 2000, Porto
+  Alegre. Anais eletrônicos [...]. Porto Alegre: PUCRS, 2000. 1 CD.}
+@proceedings{m-4243,
+  eventtitle       = "Congresso Brasileiro de Biblioteconomia e Documentação",
+  number       = "19",
+  eventdate   = "2000",
+  venue  = "Porto Alegre",
+  title       = "Anais eletrônicos [...]",
+  location    = "Porto Alegre",
+  publisher  = "PUCRS",
+  year      = 2000,
+  addendum = "1 CD",
+}
+
+@comment{Manual: CORDEIRO, Rosa Inês de N. Descrição e representação de fotografias de cenas
+  e fotogramas de filmes: um esquema de indexação. In: CONGRESSO BRASILEIRO DE
+  BIBLIOTECONOMIA E DOCUMENTAÇÃO, 16., 1991, Salvador. Anais [...]. Salvador:
+  APBEB, 1991. v. 2, p. 1008-1022.}
+@inproceedings{m-4245,
+  author      = "Cordeiro, Rosa Inês de N.",
+  title       = "Descrição e representação de fotografias de cenas e fotogramas de filmes: um esquema de indexação",
+  eventtitle  = "Congresso Brasileiro de Biblioteconomia e Documentação",
+  number      = "16",
+  eventdate   = "1991",
+  venue       = "Salvador",
+  booktitle   = "Anais [...]",
+  location    = "Salvador",
+  publisher   = "APBEB",
+  year        = 1991,
+  volume      = "2",
+  pages       = "1008--1022",
+}
+
+@comment{Manual: MACIEL, A. M. D.; SALES JÚNIOR, Ronaldo L.; SIQUEIRA, A. J. O indivíduo e a
+  pós-modernidade. In: CONGRESSO DE INICIAÇÃO DA UFPe, 4., 1996, Recife: UFPE. Anais
+  eletrônicos [...]. Recife: UFPe, 1996. Disponível em:
+  http://www.propesq.ufpe.br/anais/cfch/cfchtrab/htm. Acesso em: 16 jan. 2001.}
+@comment{Divergencia aceita: errata do Manual: "1996, Recife: UFPE." Pela 4.3.2.13 o nome do evento é seguido do
+  número, do ano e do local de realização, e só; a editora vai na imprenta, depois do
+  título dos anais ("Recife: UFPe, 1996.").}
+@comment{Classe: MACIEL, A. M. D.; SALES JÚNIOR, Ronaldo L.; SIQUEIRA, A. J. O indivíduo e a
+  pós-modernidade. In: CONGRESSO DE INICIAÇÃO DA UFPE, 4., 1996, Recife. Anais
+  eletrônicos [...]. Recife: UFPe, 1996. Disponível em:
+  http://www.propesq.ufpe.br/anais/cfch/cfchtrab/htm. Acesso em: 16 jan. 2001.}
+@inproceedings{m-4246,
+  author      = "Maciel, A. M. D. and Sales Júnior, Ronaldo L. and Siqueira, A. J.",
+  title     = "O indivíduo e a pós-modernidade",
+  eventtitle      = "Congresso de Iniciação da UFPE",
+  number      = "4",
+  eventdate  = "1996",
+  venue = "Recife",
+  booktitle   = "Anais eletrônicos [...]",
+  location      = "Recife",
+  publisher    = "UFPe",
+  year        = 1996,
+  url        = "http://www.propesq.ufpe.br/anais/cfch/cfchtrab/htm",
+  urldate = "2001-01-16",
+}
+
+@comment{Manual: BERTAZZOLI, Rodnei et al. Eletrodos de difusão gasosa modificados com catalisadores
+  redox, processo e reator eletroquímico de síntese de peróxido de hidrogênio utilizando
+  os mesmos. Depositante: Universidade Estadual de Campinas. Procurador: Maria Cristina
+  Valim Lourenço Gomes. BR n. PI0600460-1A. Depósito: 27 jan. 2006. Concessão: 25 mar.
+  2008.}
+@comment{Divergencia aceita: o Manual usa "et al."; a classe lista todos os autores (maxbibnames=99), que a 4.3.1.3
+  recomenda ("convém indicar todos") e é o que a COPPE pratica.}
+@comment{Classe: BERTAZZOLI, Rodnei; RODRIGUES, Christiane A.; SPOSITO, Guilherme. Eletrodos de difusão
+  gasosa modificados com catalisadores redox, processo e reator eletroquímico de síntese
+  de peróxido de hidrogênio utilizando os mesmos. Depositante: Universidade Estadual de
+  Campinas. Procurador: Maria Cristina Valim Lourenço Gomes. BR n. PI0600460-1A.
+  Depósito: 27 jan. 2006. Concessão: 25 mar. 2008.}
+@patent{m-425,
+  author      = "Bertazzoli, Rodnei and Rodrigues, Christiane A. and Sposito, Guilherme",
+  title       = "Eletrodos de difusão gasosa modificados com catalisadores redox, processo e reator eletroquímico de síntese de peróxido de hidrogênio utilizando os mesmos",
+  holder      = "{Universidade Estadual de Campinas}",
+  attorney    = "Gomes, Maria Cristina Valim Lourenço",
+  number      = "BR n. PI0600460-1A",
+  filingdate  = "27 jan. 2006",
+  grantdate   = "25 mar. 2008",
+}
+
+@comment{Manual: GALEMBECK, Fernando; SOUZA, Maria de Fátima Brito. Process to obtain an Intercalated
+  or exfoliated polyester with clay hybrid nanocomposite material. Depositante:
+  Universidade Estadual de Campinas; Rhodia Ster S/A. WO2005/030850 A1, Depósito: 1 Oct.
+  2003, Concessão: 7 Apr. 2005. Disponível em:
+  http://www.iprvillage.Info/portal/servlet/DIIDirect?CC=WO&PN=2005030850&DT=A1&SrcAuth=Wila&Token=UtWHB3Mmc98t05i1AVPmaGE5dYhs00Nlt38dpA3EfnOosue2.GSz63ySsIiukTB8VQWW32lISV87n4_naNBY8lhYY30Rw1UeDo_8Yo8UVD0.
+  Acesso em: 27 ago. 2010.}
+@comment{Divergencia aceita: o exemplo separa o número e as datas por vírgula ("WO2005/030850 A1, Depósito: 1 Oct.
+  2003, Concessão: 7 Apr. 2005."); os elementos essenciais da 4.2.5 e os dois exemplos
+  dela separam por ponto, e a classe segue o texto. O exemplo também grafa
+  "Intercalated" com maiúscula no meio do título, e a entrada o escreve com minúscula.}
+@comment{Classe: GALEMBECK, Fernando; SOUZA, Maria de Fátima Brito. Process to obtain an intercalated
+  or exfoliated polyester with clay hybrid nanocomposite material. Depositante:
+  Universidade Estadual de Campinas; Rhodia Ster S/A. WO2005/030850 A1. Depósito: 1 Oct.
+  2003. Concessão: 7 Apr. 2005. Disponível em:
+  http://www.iprvillage.info/portal/servlet/DIIDirect?CC=WO&PN=2005030850&DT=A1&SrcAuth=Wila&Token=UtWHB3Mmc98t05i1AVPmaGE5dYhs00Nlt38dpA3EfnOosue2.GSz63ySsIiukTB8VQWW32lISV87n4_naNBY8lhYY30Rw1UeDo_8Yo8UVD0.
+  Acesso em: 27 ago. 2010.}
+@patent{m-4251,
+  author      = "Galembeck, Fernando and Souza, Maria de Fátima Brito",
+  title     = "Process to obtain an intercalated or exfoliated polyester with clay hybrid nanocomposite material",
+  holder     = "{Universidade Estadual de Campinas; Rhodia Ster S/A}",
+  number     = "WO2005/030850 A1",
+  filingdate   = "1 Oct. 2003",
+  grantdate  = "7 Apr. 2005",
+  url        = "http://www.iprvillage.info/portal/servlet/DIIDirect?CC=WO&PN=2005030850&DT=A1&SrcAuth=Wila&Token=UtWHB3Mmc98t05i1AVPmaGE5dYhs00Nlt38dpA3EfnOosue2.GSz63ySsIiukTB8VQWW32lISV87n4_naNBY8lhYY30Rw1UeDo_8Yo8UVD0",
+  urldate = "2010-08-27",
+}
+
+@comment{Manual: SÃO PAULO (Estado). Decreto nº 42.822, de 20 de janeiro de 1998. Lex:
+  coletânea de legislação e jurisprudência. São Paulo, v. 62, n. 3, p. 217-220, 1998.}
+@legislation{m-4261,
+  author      = "{São Paulo (Estado)}",
+  title       = "Decreto n\textordmasculine{} 42.822, de 20 de janeiro de 1998. Lex: coletânea de legislação e jurisprudência",
+  type        = "Decreto Estadual",
+  location    = "São Paulo",
+  volume      = "62",
+  number      = "3",
+  pages       = "217--220",
+  year        = 1998,
+}
+
+@comment{Manual: BRASIL. Supremo Tribunal Federal. Extradição nº 10. Apelante: Estados Unidos da
+  América. Apelada. Antônia Maria da Silva. Relator: Ministro Rafael Mayer. Brasília,
+  DF, 26 de fevereiro de 1986. Revista Trimestral de Jurisprudência, [Brasília], v.109,
+  p. 870-879, set. 1986.}
+@comment{Divergencia aceita: duas do exemplo. Uma e errata: "Apelada. Antônia Maria da Silva",
+  com ponto, e não dois-pontos como "Apelante:". A outra e o proprio exemplo contra o
+  texto: a 4.2.6.2(i) pede a data do julgamento "precedido da expressão julgado em e da
+  data abreviada", e o exemplo escreve "Brasília, DF, 26 de fevereiro de 1986"; o
+  segundo exemplo da mesma seção segue o texto ("Relatora: Min. Ellen Gracie, julgado em
+  29 nov. 2005"), e a classe segue o texto (#169). O local do julgamento nao e elemento
+  da 4.2.6.2, e por isso sai.}
+@comment{Classe: BRASIL. Supremo Tribunal Federal. Extradição nº 10. Apelante: Estados Unidos da
+  América. Apelada: Antônia Maria da Silva. Relator: Ministro Rafael Mayer, julgado em
+  26 fev. 1986. Revista Trimestral de Jurisprudência, [Brasília], v. 109, p. 870-879,
+  set. 1986.}
+@jurisdiction{m-4262,
+  author   = "{Brasil. Supremo Tribunal Federal}",
+  title  = "Extradição n\textordmasculine{} 10. Apelante: Estados Unidos da América. Apelada: Antônia Maria da Silva",
+  relator = "Ministro Rafael Mayer",
+  date    = "1986-02-26",
+  note    = "Revista Trimestral de Jurisprudência, [Brasília], v. 109, p. 870-879, set. 1986",
+}
+
+@comment{Manual: BRASIL. Supremo Tribunal Federal (2. Turma). Recurso Extraordinário
+  313060/SP. Leis 10.927/91 e 11.262 do município de São Paulo. Seguro obrigatório
+  contra furto e roubo de automóveis. Shopping centers, lojas de departamento,
+  supermercados e empresas com estacionamento para mais de cinqüenta veículos.
+  Inconstitucionalidade. Recorrente: Banco do Estado de São Paulo S/A - BANESPA.
+  Recorrido: Município de São Paulo. Relatora: Min. Ellen Gracie, julgado em 29 nov.
+  2005. Lex: jurisprudência do Supremo Tribunal Federal, São Paulo, v. 28, n. 327,
+  p. 226-230, 2006.}
+@jurisdiction{m-4262b,
+  author   = "{Brasil. Supremo Tribunal Federal (2. Turma)}",
+  title    = "Recurso Extraordinário 313060/SP. Leis 10.927/91 e 11.262 do município de São Paulo. Seguro obrigatório contra furto e roubo de automóveis. Shopping centers, lojas de departamento, supermercados e empresas com estacionamento para mais de cinqüenta veículos. Inconstitucionalidade. Recorrente: Banco do Estado de São Paulo S/A -- BANESPA. Recorrido: Município de São Paulo",
+  relatora = "Min. Ellen Gracie",
+  date     = "2005-11-29",
+  note     = "Lex: jurisprudência do Supremo Tribunal Federal, São Paulo, v. 28, n. 327, p. 226-230, 2006",
+}
+
+@comment{Manual: VARGINHA (MG). Edital de licitação nº 189/2007. Pregão nº 151/2007.
+  [Aquisição de leite pasteurizado]. Varginha: órgão oficial do município,
+  Varginha, ano 7, n. 494, p. 15, 31 maio 2007.}
+@legislation{m-4263,
+  author      = "{Varginha (MG)}",
+  title       = "Edital de licitação n\textordmasculine{} 189/2007. Pregão n\textordmasculine{} 151/2007. [Aquisição de leite pasteurizado]",
+  type        = "Edital",
+  location    = "Varginha",
+  publisher   = "órgão oficial do município, Varginha, ano 7",
+  number      = "494",
+  pages       = "15",
+  date        = "2007-05-31",
+}
+
+@comment{Manual: LEGISLAÇÃO brasileira: normas jurídicas, federais, bibliografia brasileira
+  de Direito. 7. ed. Brasília, DF: Senado Federal, 1999. 1 CD-ROM.}
+@legal{m-427,
+  title   = "Legislação brasileira: normas jurídicas, federais, bibliografia brasileira de Direito",
+  edition   = "7. ed.",
+  location    = "Brasília, DF",
+  publisher  = "Senado Federal",
+  year      = 1999,
+  addendum = "1 CD-ROM",
+}
+
+@comment{Manual: SÃO CARLOS (SP). Cartório de Registro Civil das Pessoas Naturais do 1º
+  Subdistrito de São Carlos. Certidão de nascimento [de] Maria da Silva.
+  Registro em: 9 ago. 1979.}
+@legal{m-428,
+  author      = "{SÃO CARLOS (SP). Cartório de Registro Civil das Pessoas Naturais do 1\textordmasculine{} Subdistrito de São Carlos}",
+  title       = "Certidão de nascimento [de] Maria da Silva",
+  note        = "Registro em: 9 ago. 1979",
+}
+
+@comment{Manual: OS PERIGOS do uso de tóxicos. Produção de Jorge Ramos de Andrade. São Paulo: CERAVI,
+  1983. 1 videocassete.}
+@comment{Divergencia aceita: a 4.2.9 traz as duas formas: "Produção de Jorge Ramos de Andrade" neste exemplo, e
+  "Direção: Ridley Scott. Produção: Michael Deeley." no BLADE Runner, em que diretor e
+  produtor vêm juntos. O texto só lista "b) diretor; c) produtor", sem a forma; a classe
+  usa os dois-pontos nos dois casos, como no diretor (#143).}
+@comment{Classe: OS PERIGOS do uso de tóxicos. Produção: Jorge Ramos de Andrade. São Paulo: CERAVI,
+  1983. 1 videocassete.}
+@video{m-429,
+  title   = "Os perigos do uso de tóxicos",
+  producer = "Jorge Ramos de Andrade",
+  location    = "São Paulo",
+  publisher  = "CERAVI",
+  year      = 1983,
+  addendum = "1 videocassete",
+}
+
+@comment{Manual: CANHOTO. Abismo de rosas. São Paulo: CEMBRA. 1 partitura (3 p.)}
+@music{m-42101,
+  author      = "{Canhoto}",
+  title       = "Abismo de rosas",
+  location    = "São Paulo",
+  publisher   = "CEMBRA",
+  addendum    = "1 partitura (3 p.)",
+}
+
+@comment{Manual: OLIVA, Marcos; MOCOTÓ, Tiago. Fervilhar: frevo. [19--?]. 1 partitura. Piano.
+  Disponível em: http://openlink.br.inter.net/picolino/partitur.htm. Acesso em: 5 jan.
+  2022.}
+@music{m-42102,
+  author      = "Oliva, Marcos and Mocotó, Tiago",
+  title     = "Fervilhar: frevo",
+  year        = "[19--?]",
+  addendum   = "1 partitura. Piano",
+  url        = "http://openlink.br.inter.net/picolino/partitur.htm",
+  urldate = "2022-01-05",
+}
+
+@comment{Manual: CARDOSO, Cláudio. Pedra de Itapuça. 1989. 3 fotografias.}
+@image{m-42111,
+  author      = "Cardoso, Cláudio",
+  title       = "Pedra de Itapuça",
+  year        = 1989,
+  addendum    = "3 fotografias",
+}
+
+@comment{Manual: HOUTE, Jef Van den. Black hole. 1 June 2010. 1 fotografia. Disponível em:
+  http://photo.net/photodb/photo?photo_id=11724012. Acesso em: 26 maio 2011.}
+@image{m-42112,
+  author      = "Houte, Jef Van den",
+  title     = "Black hole",
+  date       = "2010-06-01",
+  addendum   = "1 fotografia",
+  url        = "http://photo.net/photodb/photo?photo_id=11724012",
+  urldate = "2011-05-26",
+  langid     = "english",
+}
+
+@comment{Manual: BRASIL. Ministério da Aeronáutica. Comando Costeiro. Base Aérea do Recife.
+  Saquarema. Recife, 1976. 71 fotografias. Escala 1: 20.000.}
+@map{m-42121,
+  author      = "{Brasil. Ministério da Aeronáutica. Comando Costeiro. Base Aérea do Recife}",
+  title       = "Saquarema",
+  location    = "Recife",
+  year        = 1976,
+  scale       = "1:20.000",
+  addendum    = "71 fotografias",
+}
+
+@comment{Manual: IBGE. República Federativa do Brasil. [Rio de Janeiro?]. 1996.1 mapa color., 31 cm x
+  34 cm. Escala 1: 15.000.000. 1 CD-ROM.}
+@comment{Divergencia aceita: errata do Manual: "[Rio de Janeiro?]. 1996.1 mapa", com ponto entre o local e a data e
+  sem espaço antes da descrição física. Sem editora, o local e a data vão separados por
+  vírgula, como na 4.2.14 ("Rio de Janeiro, 1998."), e a classe imprime "[Rio de
+  Janeiro?], 1996. 1 mapa".}
+@comment{Classe: IBGE. República Federativa do Brasil. [Rio de Janeiro?], 1996. 1 mapa color., 31 cm x
+  34 cm. Escala 1: 15.000.000. 1 CD-ROM.}
+@map{m-42122,
+  author      = "{IBGE}",
+  title     = "República Federativa do Brasil",
+  location      = "[Rio de Janeiro?]",
+  year        = 1996,
+  scale     = "1:15.000.000",
+  addendum   = "1 mapa color., 31 cm x 34 cm",
+  note       = "1 CD-ROM",
+}
+
+@comment{Manual: DUCHAMP, Marcel. Escultura para viajar. 1918. 1 escultura variável,
+  borracha colorida e cordel.}
+@artwork{m-42131,
+  author      = "Duchamp, Marcel",
+  title       = "Escultura para viajar",
+  year        = 1918,
+  addendum    = "1 escultura variável, borracha colorida e cordel",
+}
+
+@comment{Manual: UNIVERSIDADE FEDERAL DO RIO DE JANEIRO. Sistema de Bibliotecas e
+  Informação. Minerva: Sistema de Documentação da UFRJ. Rio de Janeiro, 1998.
+  Disponível em: http://www.minerva.ufrj.br. Acesso em: 30 mar. 2022.}
+@online{m-4214,
+  author      = "{Universidade Federal do Rio de Janeiro. Sistema de Bibliotecas e Informação}",
+  title     = "Minerva: Sistema de Documentação da UFRJ",
+  location      = "Rio de Janeiro",
+  year        = 1998,
+  url        = "http://www.minerva.ufrj.br",
+  urldate = "2022-03-30",
+}
+
+@comment{Manual: LEITE, Sonia. Memória da comunidade da Serrinha. 1997. 203 f. Dissertação (Mestrado em
+  Memória Social e Documento) — Centro de Ciências Humanas, Universidade do Rio de
+  Janeiro, Rio de Janeiro, 1997.}
+@thesis{m-diss,
+  author      = "Leite, Sonia",
+  title       = "Memória da comunidade da Serrinha",
+  type        = "mscdiss",
+  course      = "Memória Social e Documento",
+  institution = "Centro de Ciências Humanas, Universidade do Rio de Janeiro",
+  location    = "Rio de Janeiro",
+  year        = 1997,
+  pagetotal   = "203",
+}
+
+@comment{Manual: ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. NBR 6023: informação e documentação:
+  referências: elaboração. Rio de Janeiro: ABNT, 2025.}
+@standard{m-norma,
+  author  = "{Associação Brasileira de Normas Técnicas}",
+  title = "{NBR} 6023: informação e documentação: referências: elaboração",
+  location  = "Rio de Janeiro",
+  publisher = "ABNT",
+  year    = 2025,
+}
+%</tiposbib>
+
+%<*ufrjbib>
+@Comment{ Gerado de ufrj.dtx pelo docstrip: edite o .dtx, e nao este arquivo.
+  Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
+  Geraldo Xexeo e Eduardo Mangeli. Distribuido sob a GNU General Public
+  License, versao 3 (veja o COPYING.txt). Os comentarios desta base sao
+  entradas Comment, e nao linhas comecadas por um sinal de porcentagem:
+  gerenciadores de referencias como o JabRef nao o entendem como comentario. }
+
+
+@book{ KNU86a,
+  author = "Donald E. Knuth",
+  title = "The {{\TeX}book}",
+  publisher = "Addison-Wesley",
+  address = "Reading, MA",
+  year = "1984",
+}
+
+@book{ KNT69a,
+   author = "Leslie Lamport",
+   title = "{\LaTeX \rm:} {A} Document Preparation System",
+   publisher = "Addison-Wesley",
+   address = "Reading, MA",
+   year = 1986
+}
+
+@manual{ TNR08a,
+  author = "CPGP/COPPE/UFRJ",
+  title = "Norma para a Elaboração Gráfica de Teses",
+  address = "Rio de Janeiro, RJ, Brasil",
+  month = "Julho",
+  year = 2008,
+  note = "Revisada em 10/09/2010",
+}
+
+@unpublished{ PAT88a,
+   author = "Oren Patashnik",
+   title = "BibTeXing",
+   note = "Documentation for general Bib\TeX\ users",
+   month = feb,
+   year = 1988
+}
+
+@unpublished{ PAT88b,
+   author = "Oren Patashnik",
+   title = "Designing BibTeX Styles",
+   note = "The part of BibTeX 's documentation
+           that's not meant for general users",
+   month = feb,
+   year = 1988
+}
+
+@book{ WW79a,
+   author = "Strunk, Jr., William and E. B. White",
+   title = "The Elements of Style",
+   publisher = "Macmillan",
+   edition = 3,
+   year = 1979
+}
+
+@misc{TeX:FAQ,
+  title = "{\TeX} {Frequently} {Asked} {Questions}",
+  url = "\\http://www.tex.ac.uk/cgi-bin/texfaq2html?introduction=yes",
+  key = "TeX FAQ",
+}
+
+@manual{manualbib,
+  editor    = {Sousa, Amanda Moura de and Oliveira, Lidia da Costa and Arias, Luiza Coutinho},
+  title     = {Manual para elaboração e normalização de trabalhos acadêmicos},
+  edition   = {9. ed. rev.},
+  publisher = {UFRJ/SiBI},
+  location  = {Rio de Janeiro},
+  date      = {2026},
+  pagetotal = {121},
+  url       = {https://drive.google.com/file/d/1IfNy51_qMf8cXEabOlm1U6zMXcH10FWL/view},
+  urldate   = {2026-05-30},
+}
+%</ufrjbib>
+
+%<*modelobib>
+@Comment{ referencias.bib -- a base de referencias do modelo de trabalho do
+  CoppeTeX (iniciomsc.tex, iniciodsc.tex, iniciottc.tex). Troque as entradas
+  pelas suas. Gerado de ufrj.dtx pelo docstrip; GNU GPL v3. }
+
+@book{garey1979,
+  author    = {Garey, Michael R. and Johnson, David S.},
+  title     = {Computers and intractability},
+  subtitle  = {a guide to the theory of {NP}-completeness},
+  location  = {San Francisco},
+  publisher = {W. H. Freeman},
+  year      = {1979},
+}
+
+@incollection{karp1972,
+  author    = {Karp, Richard M.},
+  title     = {Reducibility among combinatorial problems},
+  editor    = {Miller, Raymond E. and Thatcher, James W.},
+  booktitle = {Complexity of computer computations},
+  location  = {New York},
+  publisher = {Plenum Press},
+  year      = {1972},
+  pages     = {85--103},
+}
+
+@book{simon1996,
+  author    = {Simon, Herbert A.},
+  title     = {The sciences of the artificial},
+  edition   = {3},
+  location  = {Cambridge, MA},
+  publisher = {MIT Press},
+  year      = {1996},
+}
+
+@article{hevner2004,
+  author  = {Hevner, Alan R. and March, Salvatore T. and Park, Jinsoo and Ram, Sudha},
+  title   = {Design science in information systems research},
+  journal = {MIS Quarterly},
+  volume  = {28},
+  number  = {1},
+  pages   = {75--105},
+  year    = {2004},
+}
+
+@article{peffers2007,
+  author  = {Peffers, Ken and Tuunanen, Tuure and Rothenberger, Marcus A. and Chatterjee, Samir},
+  title   = {A design science research methodology for information systems research},
+  journal = {Journal of Management Information Systems},
+  volume  = {24},
+  number  = {3},
+  pages   = {45--77},
+  year    = {2007},
+}
+
+@book{wieringa2014,
+  author    = {Wieringa, Roel J.},
+  title     = {Design science methodology for information systems and software engineering},
+  location  = {Berlin},
+  publisher = {Springer},
+  year      = {2014},
+}
+%</modelobib>
+
+%<*demoauthor>
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage[backend=biber,style=ufrj,datamodel=ufrj]{biblatex}
+\addbibresource{exemplo.bib}
+
+\begin{document}
+\textcite{book-example}. \parencite[147]{article-example}.
+\parencite{m-4211}.
+
+\printbibliography
+\end{document}
+%</demoauthor>
+%<*demonumeric>
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[backend=biber,style=ufrj-numeric,datamodel=ufrj]{biblatex}
+\addbibresource{exemplo.bib}
+
+\begin{document}
+\textcite{book-example}. \parencite[147]{article-example}.
+\parencite{m-4211}.
+
+\printbibliography
+\end{document}
+%</demonumeric>
+% \fi
+\endinput

@@ -1,0 +1,45 @@
+%%
+%% This is file `ufrj-numeric.bbx',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% coppebiblatex.dtx  (with options: `numbbx')
+%% 
+%% CoppeBibLaTeX. Bibliography modules from CoppeTeX, src/ufrj.dtx.
+%% Copyright (C) 2008-2026 Vicente Helano F. Batista, George O. Ainsworth Jr.,
+%% Geraldo Xexeo and Eduardo Mangeli.
+%% Distributed under the GNU General Public License, version 3 (see LICENSE).
+%% Generated file. Edit coppebiblatex.dtx and regenerate with DocStrip.
+%% 
+
+\ProvidesFile{ufrj-numeric.bbx}[2026/12/16 v5.1 CoppeTeX ABNT numeric bibliography]
+\RequireBibliographyStyle{ufrj}
+
+\ExecuteBibliographyOptions{labelnumber,sorting=none}
+
+\DeclareFieldFormat{labelnumberwidth}{#1}
+\DeclareFieldFormat{shorthandwidth}{#1}
+
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{%
+        \printfield{labelprefix}%
+        \printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}}%
+      \renewcommand*{\makelabel}[1]{\hss##1}}
+  {\endlist}
+  {\item}
+
+
+
+
+
+\endinput
+%%
+%% End of file `ufrj-numeric.bbx'.
